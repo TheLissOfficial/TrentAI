@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -34,6 +35,31 @@ def test_forward_and_backward():
     assert result["loss"] is not None
     result["loss"].backward()
     assert model.layers[0].moe.router.weight.grad is not None
+
+
+def test_causal_targets_use_shifted_tokens():
+    model = TrentAIMoEForCausalLM(tiny_config())
+    sequence = torch.randint(0, 128, (2, 13))
+    result = model(sequence[:, :-1], labels=sequence[:, 1:])
+    assert result["loss"] is not None
+
+
+def test_rejects_misaligned_labels():
+    model = TrentAIMoEForCausalLM(tiny_config())
+    tokens = torch.randint(0, 128, (2, 12))
+    with pytest.raises(ValueError, match="same shape"):
+        model(tokens[:, :-1], labels=tokens)
+
+
+def test_safetensors_checkpoint_round_trip(tmp_path):
+    model = TrentAIMoEForCausalLM(tiny_config())
+    model.save_pretrained(tmp_path)
+    restored = TrentAIMoEForCausalLM.from_pretrained(tmp_path)
+    tokens = torch.randint(0, 128, (2, 8))
+    with torch.no_grad():
+        expected = model(tokens)["logits"]
+        actual = restored(tokens)["logits"]
+    torch.testing.assert_close(actual, expected)
 
 
 def test_top_two_experts_configured():

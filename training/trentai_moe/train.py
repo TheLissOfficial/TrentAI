@@ -23,8 +23,8 @@ def load_examples(path: Path, tokenizer: Tokenizer, seq_len: int):
             if not isinstance(text, str) or not text.strip():
                 raise ValueError(f"{path}:{line_no}: expected a non-empty 'text' field")
             tokens.extend(tokenizer.encode(text).ids)
-    if len(tokens) < seq_len + 2:
-        raise ValueError(f"Need at least {seq_len + 2} tokens; found {len(tokens)}")
+    if len(tokens) < seq_len + 1:
+        raise ValueError(f"Need at least {seq_len + 1} tokens; found {len(tokens)}")
     return torch.tensor(tokens, dtype=torch.long)
 
 
@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
+    if args.steps < 1 or args.batch_size < 1 or args.sequence_length < 1:
+        parser.error("steps, batch-size and sequence-length must be positive")
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -54,9 +56,10 @@ def main():
     model.train()
 
     for step in range(1, args.steps + 1):
-        starts = torch.randint(0, len(ids) - args.sequence_length - 1, (args.batch_size,))
+        starts = torch.randint(0, len(ids) - args.sequence_length, (args.batch_size,))
         batch = torch.stack([ids[s:s + args.sequence_length + 1] for s in starts]).to(device)
-        result = model(batch[:, :-1], labels=batch[:, :-1])
+        input_ids, labels = batch[:, :-1], batch[:, 1:]
+        result = model(input_ids, labels=labels)
         optimizer.zero_grad(set_to_none=True)
         result["loss"].backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -65,7 +68,7 @@ def main():
             print(f"step={step} loss={result['loss'].item():.4f}")
 
     model.save_pretrained(args.output)
-    print(f"Saved initialized/trained checkpoint to {args.output} on {device}")
+    print(f"Saved checkpoint to {args.output} on {device}")
 
 
 if __name__ == "__main__":
