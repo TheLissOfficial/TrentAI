@@ -27,6 +27,24 @@ const loadName = (): string => {
   try { return localStorage.getItem(STORAGE_KEY) ?? ""; } catch { return ""; }
 };
 
+const renderMessage = (content: string): ReactNode[] => {
+  const segments = content.split(/```([\s\S]*?)```/g);
+  return segments.map((segment, index) => {
+    if (index % 2 === 1) {
+      const firstNewline = segment.indexOf("\n");
+      const language = firstNewline >= 0 ? segment.slice(0, firstNewline).trim() : "";
+      const source = firstNewline >= 0 ? segment.slice(firstNewline + 1) : segment;
+      return (
+        <pre className="code-block" key={index}>
+          <div className="code-block-head"><span>{language || "CODE"}</span><span>EL BEPI</span></div>
+          <code>{source}</code>
+        </pre>
+      );
+    }
+    return <span className="message-text" key={index}>{segment}</span>;
+  });
+};
+
 const Chat = ({ appName }: { appName: string }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
   const [input, setInput] = useState("");
@@ -37,6 +55,12 @@ const Chat = ({ appName }: { appName: string }) => {
 
   useEffect(() => { setName(loadName()); }, []);
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy]);
+
+  const startNewChat = () => {
+    setMessages([GREETING]);
+    setInput("");
+    setError(null);
+  };
 
   const send = async (text: string) => {
     const content = text.trim();
@@ -77,6 +101,9 @@ const Chat = ({ appName }: { appName: string }) => {
           <div className="brand-mark">B</div>
           <div><strong>El Bepi</strong><span>Virtuale · Trentino</span></div>
         </div>
+        <button className="new-chat-button" type="button" onClick={startNewChat}>
+          <span>＋</span> Nova conversazion
+        </button>
         <div className="sidebar-rule" />
         <p className="eyebrow">EL TO ASSISTENTE</p>
         <h2>Parlem en trentin.</h2>
@@ -87,7 +114,7 @@ const Chat = ({ appName }: { appName: string }) => {
 
       <section className="bepi-main">
         <header className="chat-topbar">
-          <div><p className="eyebrow">CONVERSAZION</p><h1>{appName}</h1></div>
+          <div className="topbar-title"><p className="eyebrow">CONVERSAZION</p><h1>{appName}</h1></div>
           <label className="name-field"><span>Come te te cemi?</span>
             <input value={name} onChange={(event) => {
               setName(event.target.value);
@@ -101,7 +128,14 @@ const Chat = ({ appName }: { appName: string }) => {
             {messages.map((message, index) => (
               <div key={index} className={`message-row ${message.role}`}>
                 {message.role === "assistant" && <div className="avatar">B</div>}
-                <div className="message-bubble">{message.content}</div>
+                <div className="message-stack">
+                  <div className="message-bubble">{renderMessage(message.content)}</div>
+                  {message.role === "assistant" && index > 0 && (
+                    <button className="message-copy" type="button" onClick={() => {
+                      void navigator.clipboard?.writeText(message.content);
+                    }}>Copia risposta</button>
+                  )}
+                </div>
               </div>
             ))}
             {busy && <div className="message-row assistant"><div className="avatar">B</div><div className="message-bubble pending">El Bepi 'l pensa…</div></div>}
@@ -115,7 +149,19 @@ const Chat = ({ appName }: { appName: string }) => {
         </div>
 
         <form className="composer" onSubmit={(event) => { event.preventDefault(); void send(input); }}>
-          <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Scriv la to domanda…" aria-label="La to domanda" />
+          <textarea
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault();
+                void send(input);
+              }
+            }}
+            placeholder="Scriv la to domanda… (Ctrl + Enter par mandarla)"
+            aria-label="La to domanda"
+            rows={1}
+          />
           <button type="submit" disabled={busy || !input.trim()} aria-label="Manda messaggio">↑</button>
         </form>
         <p className="privacy-note">Le conversazion le vien gestide dal servizi AI configurà dal proprietari del sito.</p>

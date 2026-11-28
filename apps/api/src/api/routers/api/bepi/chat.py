@@ -4,6 +4,7 @@ from typing import Literal
 
 from api.bepi.dictionary import dictionary_context
 from api.bepi.persona import build_system_prompt
+from api.bepi.retrieval import knowledge_context
 from env.bepi import env as bepi_env
 from fastapi import APIRouter, HTTPException
 from mistralai.client.models import AssistantMessage, SystemMessage, UserMessage
@@ -11,10 +12,8 @@ from pydantic import BaseModel, Field
 from utils.mistral import caller_mistral_client
 
 MOUNT_PATH = "/api/bepi"
-
 MAX_MESSAGE_CHARS = 4000
 MAX_HISTORY_MESSAGES = 40
-
 router = APIRouter(tags=["bepi"])
 
 
@@ -40,6 +39,7 @@ def _sdk_messages(request: ChatRequest) -> list[SystemMessage | UserMessage | As
     )
     system_prompt = build_system_prompt(request.name)
     system_prompt += dictionary_context(last_user_message)
+    system_prompt += knowledge_context(last_user_message)
     messages: list[SystemMessage | UserMessage | AssistantMessage] = [
         SystemMessage(content=system_prompt)
     ]
@@ -64,10 +64,10 @@ def _reply_text(response: object) -> str | None:
 @router.post(
     "",
     operation_id="bepi_chat",
-    summary="Answer as El Bepi, the practical assistant speaking Trentino dialect",
+    summary="Answer as El Bepi using conversation history, dictionary and local RAG",
 )
 async def chat(request: ChatRequest) -> ChatResponse:
-    """Respond in Trentino dialect using conversation history and relevant dictionary entries."""
+    """Respond in Trentino dialect with lexical and locally retrieved document context."""
     client = caller_mistral_client()
     try:
         response = client.chat.complete(
