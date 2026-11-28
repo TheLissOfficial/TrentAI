@@ -179,3 +179,57 @@ e po sta mal,
 sì, propri come
 
 fago mi tuti i dì
+
+
+---
+
+## P-001 — San Giàcom
+
+**Provenienza:** testo incollato dal contributore in chat.
+**Area linguistica:** varietà montana, indicata dal contributore come leggermente esterna al trentino cittadino.
+**Diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto.
+
+Zercàr en mèz al bósch stranià
+na luce
+e pestolàr piam piam
+ensema al sol
+en pradesèl pù vert,
+chì, de montagna…
+pìcol, bagnà, che ‘l tase rispetós
+e ‘l fa la guardia a n’umile ceseta,
+sincera, forsi picola,
+che varda la val
+lontana dai só tóchi de campana
+che fa scampar selvàdeghi e oseleti.
+
+San Giàcom…
+chì ancoi i sóna, i dis Messa
+col vim second, senza pretese
+
+---
+
+## P-002 — Poesia natalizia (Nadal)
+
+**Provenienza:** testo incollato dal contributore in chat.
+**Area linguistica:** trentino di Trento, indicato dal contributore come particolarmente rappresentativo.
+**Diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto.
+
+Presepi ‘nluminà da la cometa
+che pòza su ‘l coert de ‘na capana,
+do strami, en poco de fen, ‘na cà poreta
+e dent el Bambinel che fa la nana.
+
+L’è lì pozà sora la magnadora
+scoert demò da ‘n toc de panisel
+so mama ‘nginociada che l’adora
+en compagnia del bò e de l’asenel.
+
+– Ma dime Bambinel – chì su ‘sta tera,
+col to Nadal ti t’hai portà l’amor,
+noi no fen altro che parlar de guera,
+de odi, de vendete e de rancor.
+
+Fane sentir fradei Gesù stasera
+pur se ‘l color divers l’è de la pel,
+na musica ‘n te ‘l cor, ‘na gioia vera
+almen en te’ sto dì, sto dì si bel
