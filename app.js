@@ -13,26 +13,20 @@ let IDX_I = null;
 const el = (id) => document.getElementById(id);
 
 async function loadModel() {
-  el("status").textContent = "Carico el model e 'l dizionario…";
-  const [modelResponse, vocabResponse] = await Promise.all([fetch("model.json"), fetch("vocab.json")]);
-  if (!modelResponse.ok) throw new Error("model.json no 'l se cata");
-  MODEL = await modelResponse.json();
-  WEIGHTS = MODEL.weights;
-  STOI = new Map(MODEL.chars.map((ch, i) => [ch, i]));
-  if (vocabResponse.ok) {
-    VOCAB = await vocabResponse.json();
-    IDX_T = new Map();
-    IDX_I = new Map();
-    for (const entry of VOCAB) {
-      const t = normalize(entry.t);
-      const i = normalize(entry.i);
-      if (!IDX_T.has(t)) IDX_T.set(t, entry);
-      if (!IDX_I.has(i)) IDX_I.set(i, entry);
-    }
+  el("status").textContent = "Carico el dizionario storico…";
+  const vocabResponse = await fetch("vocab.json");
+  if (!vocabResponse.ok) throw new Error("El file del vocabolario no 'l se cata");
+  VOCAB = await vocabResponse.json();
+  IDX_T = new Map();
+  IDX_I = new Map();
+  for (const entry of VOCAB) {
+    const t = normalize(entry.t);
+    const i = normalize(entry.i);
+    if (!IDX_T.has(t)) IDX_T.set(t, entry);
+    if (!IDX_I.has(i)) IDX_I.set(i, entry);
   }
   el("status").textContent =
-    `Model pronto (${Object.keys(WEIGHTS).length} tensori)` +
-    (VOCAB ? `, dizionario del 1904 nt' la memòria (${VOCAB.length.toLocaleString("it-IT")} parole).` : ".");
+    `Dizionario storico del 1904 pronto (${VOCAB.length.toLocaleString("it-IT")} voci). Chat generativa in sviluppo: no invento risposte.`;
   el("input").disabled = false;
   el("send").disabled = false;
   el("input").focus();
@@ -346,40 +340,23 @@ el("teach-export").addEventListener("click", () => {
 });
 
 async function reply(messages) {
-  const thinking = addMessage("bepi", "El Bepi 'l pensa…");
-  await new Promise((resolve) => setTimeout(resolve, 30));
+  const thinking = addMessage("bepi", "Un momentin…");
+  await new Promise((resolve) => setTimeout(resolve, 20));
 
   const last = messages[messages.length - 1];
   const found = findVocab(last.content);
+
   if (isVocabQuestion(last.content) && found.length > 0) {
     thinking.textContent = dictionaryAnswer(found);
-    attachTeach(thinking, last.content, thinking.textContent);
-    return;
+  } else if (isVocabQuestion(last.content)) {
+    thinking.textContent =
+      "No go trovà na voce sicura nel vocabolario del 1904. Prova a scriver la parola da cercar tra virgolette, oppure dimme la frase intera. No voglio inventar na traduzion.";
+  } else {
+    thinking.textContent =
+      "Te digo la verità: 'sta pagina, par adess, la sa consultar el vocabolario storico, ma no la gh'ha ancora un modello capace de risponder a domande generali. El vecio generatore el inventava parole e frasi; l'ho fermà par no darte risposte sbagliade. La parte de conversazion intelligente la va ancora costruida.";
   }
 
-  const context = renderPrompt(messages)
-    .split("")
-    .map((ch) => STOI.get(ch))
-    .filter((id) => id !== undefined);
-
-  let text = "";
-  const maxNew = 220;
-  for (let step = 0; step < maxNew; step++) {
-    const logits = forward(context);
-    const next = sampleToken(logits, 0.8, 30);
-    context.push(next);
-    text += MODEL.chars[next];
-    const stop = text.indexOf("\nUtente");
-    if (stop !== -1) {
-      text = text.slice(0, stop);
-      break;
-    }
-    thinking.textContent = text;
-    el("messages").scrollTop = el("messages").scrollHeight;
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  }
-  thinking.textContent = text.trim() || "… (el model no 'l gha gnènt da dì)";
-  const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  const lastUser = [...messages].reverse().find((message) => message.role === "user");
   if (lastUser) attachTeach(thinking, lastUser.content, thinking.textContent);
 }
 
