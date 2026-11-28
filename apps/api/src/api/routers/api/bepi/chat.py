@@ -77,7 +77,14 @@ def _sdk_messages(request: ChatRequest, client: object | None = None) -> list:
     )
     system_prompt = build_system_prompt(request.name)
     system_prompt += dictionary_context(last_user_message)
-    if client is not None:\n        try:\n            system_prompt += semantic_knowledge_context(last_user_message, client)\n        except Exception:\n            system_prompt += knowledge_context(last_user_message)\n    else:\n        system_prompt += knowledge_context(last_user_message)\n    messages: list = [SystemMessage(content=system_prompt)]
+    if client is not None:
+        try:
+            system_prompt += semantic_knowledge_context(last_user_message, client)
+        except Exception:
+            system_prompt += knowledge_context(last_user_message)
+    else:
+        system_prompt += knowledge_context(last_user_message)
+    messages: list = [SystemMessage(content=system_prompt)]
     for message in request.messages:
         if message.role == "user":
             messages.append(UserMessage(content=message.content))
@@ -179,4 +186,9 @@ async def chat(request: ChatRequest) -> ChatResponse:
 
     if not reply:
         raise HTTPException(status_code=502, detail="The Mistral API answered with no text.")
-    if request.conversation_id and request.conversation_token:\n        saved = [message.model_dump() for message in request.messages]\n        saved.append({"role": "assistant", "content": reply})\n        if not save_messages(request.conversation_id, request.conversation_token, saved):\n            raise HTTPException(status_code=404, detail="Conversazion no trovada o token no valido.")\n    return ChatResponse(reply=reply, model=bepi_env.bepi_model, tools_used=tools_used)
+    if request.conversation_id and request.conversation_token:
+        saved = [message.model_dump() for message in request.messages]
+        saved.append({"role": "assistant", "content": reply})
+        if not save_messages(request.conversation_id, request.conversation_token, saved):
+            raise HTTPException(status_code=404, detail="Conversazion no trovada o token no valido.")
+    return ChatResponse(reply=reply, model=bepi_env.bepi_model, tools_used=tools_used)
