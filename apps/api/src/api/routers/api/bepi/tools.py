@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hmac
 import os
+import secrets
 import shutil
 from typing import Literal
 
@@ -45,7 +46,21 @@ def _authorize(token: str | None) -> None:
         raise HTTPException(status_code=503, detail="Docker is not installed on the API host.")
 
 
+async def _stop_container(name: str) -> None:
+    """Ask the Docker daemon to stop the container even if the client timed out."""
+    try:
+        stopper = await asyncio.create_subprocess_exec(
+            "docker", "kill", name,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL,
+        )
+        await asyncio.wait_for(stopper.wait(), timeout=2)
+    except (OSError, TimeoutError):
+        pass
+
+
 async def _run(language: Literal["python", "javascript"], source: str) -> CodeResponse:
+    container_name = f"bepi-code-{secrets.token_hex(8)}"
     if language == "python":
         image = os.getenv("BEPI_PYTHON_IMAGE", "python:3.12-alpine")
         command = ["python", "-I", "-"]
@@ -54,7 +69,7 @@ async def _run(language: Literal["python", "javascript"], source: str) -> CodeRe
         command = ["node", "--disable-proto=throw", "-"]
 
     docker_command = [
-        "docker", "run", "--rm", "--interactive",
+        "docker", "run", "--rm", "--interactive", "--name", container_name,
         "--network=none",
         "--memory=128m", "--memory-swap=128m",
         "--cpus=0.5", "--pids-limit=32",
@@ -88,7 +103,7 @@ async def _run(language: Literal["python", "javascript"], source: str) -> CodeRe
                 if len(chunk) > remaining:
                     # Stop a process that tries to flood the API with output.
                     if process.returncode is None:
-                        process.kill()
+                        await _stop_container(container_name)
             return bytes(collected)
 
         stdout_task = asyncio.create_task(read_bounded(process.stdout))
@@ -101,6 +116,7 @@ async def _run(language: Literal["python", "javascript"], source: str) -> CodeRe
             await asyncio.wait_for(process.wait(), timeout=_TIMEOUT_SECONDS)
         except TimeoutError:
             timed_out = True
+            await _stop_container(container_name)
             process.kill()
             await process.wait()
         except (BrokenPipeError, ConnectionResetError):
