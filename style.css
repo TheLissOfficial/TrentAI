@@ -106,4 +106,81 @@ footer {
   text-align: center;
 }
 
+.teach {
+  align-self: flex-start;
+  margin-top: -4px;
+  padding: 4px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.teach:hover { color: var(--ink); border-color: var(--muted); }
+
+.taught { align-self: flex-start; font-size: 0.78rem; color: #15803d; }
+
+.teach-form {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 85%;
+}
+
+.teach-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  resize: vertical;
+  min-height: 44px;
+  background: var(--panel);
+}
+
+.teach-actions { display: flex; gap: 6px; }
+
+.teach-actions button {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.teach-actions button:first-child { background: var(--accent); color: #fff; }
+.teach-actions button:last-child { background: transparent; color: var(--muted); }
+
+.teach-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fefce8;
+  font-size: 0.8rem;
+  color: #854d0e;
+}
+
+#teach-count { flex: 1; }
+
+#teach-export {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[hidden] { display: none !important; }
+
 footer a { color: inherit; }

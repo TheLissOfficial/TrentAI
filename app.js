@@ -179,6 +179,82 @@ function addMessage(role, content) {
   return div;
 }
 
+const TAUGHT_KEY = "bepi-insigna";
+
+function getTaught() {
+  try {
+    return JSON.parse(localStorage.getItem(TAUGHT_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function updateTeachBar() {
+  const taught = getTaught();
+  el("teach-bar").hidden = taught.length === 0;
+  el("teach-count").textContent =
+    `Bepi l'à 'mparà ${taught.length} robe da te en 'sta machine. ` +
+    "Scarga el file e mitlo nt' la cartèla training/data/ par farghe far i conti.";
+}
+
+function attachTeach(messageDiv, userText, bepiText) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "teach";
+  button.textContent = "✍ No 'l dis ben: insegnale tu";
+  button.addEventListener("click", () => {
+    const form = document.createElement("div");
+    form.className = "teach-form";
+    const textarea = document.createElement("textarea");
+    textarea.value = bepiText;
+    textarea.maxLength = 500;
+    textarea.placeholder = "Scriv cussì che l'à da dir…";
+    const actions = document.createElement("div");
+    actions.className = "teach-actions";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.textContent = "Él l'à da dir cussì";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "Anula";
+    actions.append(save, cancel);
+    form.append(textarea, actions);
+    button.replaceWith(form);
+    textarea.focus();
+    cancel.addEventListener("click", () => form.replaceWith(button));
+    save.addEventListener("click", () => {
+      const corrected = textarea.value.trim();
+      if (!corrected) return;
+      const pairs = getTaught();
+      pairs.push({ user: userText, bepi: corrected });
+      localStorage.setItem(TAUGHT_KEY, JSON.stringify(pairs));
+      updateTeachBar();
+      const done = document.createElement("span");
+      done.className = "taught";
+      done.textContent = "✓ L'à 'mparà: 'sta respuesta la sarà nt' el próssim adèstramnto";
+      form.replaceWith(done);
+    });
+  });
+  messageDiv.after(button);
+}
+
+el("teach-export").addEventListener("click", () => {
+  const lines = getTaught().map((pair) =>
+    JSON.stringify({
+      messages: [
+        { role: "user", content: pair.user },
+        { role: "assistant", content: pair.bepi },
+      ],
+    })
+  );
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "application/x-ndjson" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "bepi_insegna.jsonl";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
 async function reply(messages) {
   const thinking = addMessage("bepi", "El Bepi 'l pensa…");
   await new Promise((resolve) => setTimeout(resolve, 30));
@@ -205,6 +281,8 @@ async function reply(messages) {
     await new Promise((resolve) => setTimeout(resolve, 0));
   }
   thinking.textContent = text.trim() || "… (el model no 'l gha gnènt da dì)";
+  const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  if (lastUser) attachTeach(thinking, lastUser.content, thinking.textContent);
 }
 
 const history = [];
@@ -220,6 +298,8 @@ el("composer").addEventListener("submit", async (event) => {
   await reply(history);
 });
 
-loadModel().catch((error) => {
-  el("status").textContent = `Errore: ${error.message}`;
-});
+loadModel()
+  .then(updateTeachBar)
+  .catch((error) => {
+    el("status").textContent = `Errore: ${error.message}`;
+  });

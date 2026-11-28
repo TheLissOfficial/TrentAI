@@ -7,22 +7,47 @@ Tuto ché el core sul to computer: gnun'a chiamata a la Mistral API, gnun cost.
 | File | Còsa l'è |
 |---|---|
 | `data/bepi_dialect.jsonl` | 108 conversazioni italiano → dialeto trentino (el corpus de partida; zontà n'altre!) |
+| `data/vocabolario_1904.jsonl` | ~18.000 conversazioni fate dal Vocabolario Trentino-Italiano del 1904 (public domain) |
+| `build_vocab_dataset.py` | Cria `vocabolario_1904.jsonl` da la trascrizion OCR del vocabolario |
 | `train_scratch.py` | Adèstra 'n transformer caracter-par-caracter dal zèro: sol CPU el cor en pochi menuti |
 | `train_lora.py` | Fine-tuning LoRA de 'n model open-source (Qwen, SmolLM, Llama...) co' Hugging Face |
 | `chat_local.py` | Ciaolà co' el model adèstrà, da terminale |
+| `export_js.py` | Esporta el checkpoint en `model.json`, quel che 'l core nt' el browser su GitHub Pages |
 
 ## 1. Model dal zèro (la via svelta)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu
-python training/train_scratch.py --steps 3000
+python training/train_scratch.py --steps 4000 --batch-size 16 \
+  n_layer=3 n_head=3 n_embd=96 block_size=192
 python training/chat_local.py
 ```
 
-El model l'è picoło (·150k parametri): el na mpara el stil e le parole del dialeto,
+Senze `--data`, el training 'l dòpra **tuti** i file `data/*.jsonl`: el corpus de
+conversazioni el vegn ripetù 4 volte (`--persona-repeat`) parché la persona del Bepi
+la resta èlna anca col vocabolario en mez.
+
+El model l'è picoło (~375k parametri): el na mpara el stil e le parole del dialeto,
 mo par de le risposte sconece le gh'è 'n limi. L'è 'n model "adèstrabile" de ver:
 pi te ghe dèti date, pi el devnta bòn.
+
+## 1b. Farghe 'mparar dal to chat
+
+Sul sit, sota cada respuesta del Bepi, gh'è 'l boton **"✝ No 'l dis ben: insegnale
+tu"**: te scrivi la respuesta giosta e la resta salvà nt' el browser. Co' te ghè
+abastanza, carca **"Scarga l'insegnamènt (JSONL)"**: te vegn fora `bepi_insegna.jsonl`.
+Metlo nt' `training/data/`, ri-adèstra e pùbica:
+
+```bash
+mv ~/Downloads/bepi_insegna.jsonl training/data/
+python training/train_scratch.py --steps 4000 --batch-size 16 \
+  n_layer=3 n_head=3 n_embd=96 block_size=192
+python training/export_js.py
+git add -A && git commit -m "model: l'à 'mparà dal to chat" && git push
+```
+
+Dopo 'n menuto el sit l'è agiornà col model che 'l sa le robe che te ghè insegnà.
 
 ## 2. LoRA su model open (la via seria)
 

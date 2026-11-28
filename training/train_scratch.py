@@ -15,6 +15,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 DEFAULT_DATA = Path(__file__).parent / "data" / "bepi_dialect.jsonl"
+DEFAULT_DATA_DIR = Path(__file__).parent / "data"
 DEFAULT_OUT = Path(__file__).parent / "checkpoints" / "scratch"
 
 DEFAULTS = {
@@ -26,7 +27,7 @@ DEFAULTS = {
 }
 
 
-def load_corpus(path: Path) -> str:
+def load_corpus(path: Path, repeat: int = 1) -> str:
     """Tute le conversazioni del dataset, 'na sota l'altra, en testo pi."""
     blocks = []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -38,7 +39,17 @@ def load_corpus(path: Path) -> str:
             for message in conversation
         )
         blocks.append(rendered)
-    return "\n\n".join(blocks) + "\n"
+    return "\n\n".join(blocks * repeat) + "\n"
+
+
+def load_data_corpus(data_dir: Path, persona_repeat: int) -> str:
+    """Tuti i file *.jsonl nt' 'data/': i corpus de conversazion i pexa pi, parché la persona la resta èlna."""
+    parts = []
+    for path in sorted(data_dir.glob("*.jsonl")):
+        repeat = persona_repeat if "bepi" in path.name else 1
+        parts.append(load_corpus(path, repeat))
+        print(f"data: {path.name} (x{repeat})")
+    return "\n".join(parts)
 
 
 class Block(nn.Module):
@@ -112,7 +123,9 @@ def get_batch(data: torch.Tensor, block_size: int, batch_size: int, device: str)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Adèstra el model caracter 'dal zèro'")
-    parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
+    parser.add_argument("--data", type=Path, default=None, help="file singolo; senzà, 'l dòpra tuti i *.jsonl nt' data/")
+    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    parser.add_argument("--persona-repeat", type=int, default=4)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -128,7 +141,7 @@ def main() -> None:
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    text = load_corpus(args.data)
+    text = load_corpus(args.data, 1) if args.data else load_data_corpus(args.data_dir, args.persona_repeat)
     chars = sorted(set(text))
     stoi = {ch: i for i, ch in enumerate(chars)}
     data = torch.tensor([stoi[ch] for ch in text], dtype=torch.long)
