@@ -1,69 +1,58 @@
 # El Bepi Virtuale
 
-Un chatbot AI che parla dialetto trentino: un assistente pratico per burocrazia, trasporti,
-servizi e vita di tutti i giorni, costruito come Mistral App (FastAPI + TanStack Start) sopra
-i modelli Mistral.
+Assistente AI in dialetto trentino, costruito con FastAPI, TanStack Start e un modello Mistral configurabile. Il modello linguistico fornisce la capacità generale; la persona, il dizionario e il recupero dei documenti aggiungono il contesto trentino.
 
-## Com'è fatto
+## Architettura
 
-- **`apps/api`** — il backend FastAPI:
-  - `src/api/bepi/persona.py` — la persona di El Bepi: il prompt di sistema in dialetto
-    trentino, con istruzioni, stile, etica e un piccolo glossario.
-  - `src/api/routers/api/bepi/chat.py` — `POST /api/bepi/chat`: riceve la cronologia della
-    conversazione (stateless, il client la rinvia tutta) e risponde chiamando la Mistral API
-    con le credenziali del chiamante (`utils.mistral.caller_mistral_client`).
-  - `src/api/bepi` — il package dei router; `packages/py/env/src/env/bepi.py` — le
-    impostazioni (`BEPI_MODEL`, default `mistral-small-latest`, e `BEPI_TEMPERATURE`).
-- **`apps/web`** — l'interfaccia chat: bolle di messaggi, campo per il proprio nome
-  (la personalizzazione: El Bepi ti chiama per nome) e suggerimenti iniziali.
+- **`apps/api`** — backend FastAPI.
+  - `src/api/bepi/persona.py`: stile, lingua, precisione e comportamento dell'assistente.
+  - `src/api/bepi/dictionary.py`: recupero lessicale dal vocabolario storico.
+  - `src/api/bepi/retrieval.py`: RAG locale su file Markdown e testo.
+  - `src/api/routers/api/bepi/chat.py`: endpoint `POST /api/bepi/chat`, cronologia stateless e contesto recuperato.
+  - `src/api/routers/api/bepi/tools.py`: endpoint separati per eseguire snippet Python e JavaScript in container Docker effimeri.
+- **`apps/web`** — interfaccia responsive: chat, nuova conversazione, copia risposta e visualizzazione dei blocchi di codice.
+- **`training/`** — pipeline sperimentale per il modello carattere-per-carattere e fine-tuning LoRA.
+
+## Capacità e limiti attuali
+
+- Il ragionamento generale dipende dal modello configurato in `BEPI_MODEL`; il prompt richiede risposte verificate, passaggi spiegati e incertezza esplicita, senza esporre ragionamenti interni privati.
+- Il RAG attuale è **lessicale**: seleziona paragrafi per sovrapposizione di termini. Non usa embeddings o un vector database. Aggiungi documenti revisionati in `apps/api/src/api/bepi/knowledge/`; sono supportati Markdown e testo semplice. Riavvia l'API dopo averli modificati.
+- Gli endpoint Python/JavaScript sono **disabilitati per impostazione predefinita**. Non sono ancora invocati automaticamente dal modello durante una chat.
+- Il runner richiede Docker installato sull'host API e immagini disponibili localmente. I container non hanno rete, mount host o privilegi Linux, hanno memoria/CPU/PID limitati e timeout.
+- Non attivare i code tools su un server pubblico senza un reverse proxy autenticato e un token segreto robusto. Imposta `BEPI_CODE_TOOLS_ENABLED=true` e `BEPI_TOOLS_TOKEN` (almeno 32 caratteri casuali) solo in un ambiente controllato. Non mettere il token nel frontend.
+- Il piccolo modello character-level in `training/` è sperimentale e non sostituisce un modello generale tipo Mistral, Claude o DeepSeek.
 
 ## In locale
 
 ```bash
-bash tools/install.sh        # dipendenze (Bun + uv)
-mistral dev --no-open        # gateway locale + API + web
+bash tools/install.sh
+mistral dev --no-open
 ```
 
-Per le chiamate al modello serve una credenziale Mistral: `mistral login` nella shell che
-avvia `mistral dev`, oppure `MISTRAL_API_KEY` in `.env`.
+Per le chiamate al modello serve una credenziale Mistral: `mistral login` nella shell che avvia `mistral dev`, oppure `MISTRAL_API_KEY` in `.env`.
 
 ## Test
 
 ```bash
 cd apps/api && ../../tools/uv.sh run --all-packages python -m pytest tests -q
 cd apps/web && bun run test
+cd apps/web && bun run build
 ```
 
 ## Deploy
 
 ```bash
-mistral deploy               # dalla root del progetto, dopo un push pulito
+mistral deploy
 ```
 
-## Nota sul "nuovo LLM"
+## Knowledge base (RAG)
 
-El Bepi non è un modello addestrato da zero: è un'istanza personalizzata di un modello
-Mistral (`BEPI_MODEL`), resa capace di parlare trentino da persona, istruzioni e glossario.
-È l'approccio standard per un chatbot di dialetto: il fine-tuning su un corpus di dialetto
-resta possibile in futuro (dataset di coppie italiano→trentino) ma non serve per partire.
+Consulta `apps/api/src/api/bepi/knowledge/README.md`. Inserisci solo documenti pertinenti, revisionati e con fonte/data. Le trascrizioni OCR non corrette possono far recuperare informazioni errate.
 
-## Modello addestrabile, senzà API
+## Modello addestrabile
 
-In `training/` c'è la pipeline per addestrare un modello locale sul dialetto, senza alcuna
-chiamata API: un transformer carattere-per-carattere da zero (gira su CPU) e un fine-tuning
-LoRA su modelli open-source. Vedi [training/README.md](training/README.md).
+La pipeline in `training/` comprende un piccolo Transformer carattere-per-carattere e il fine-tuning LoRA di modelli open-source. Vedi [training/README.md](training/README.md). Il modello piccolo è utile per esperimenti sul dialetto, non per ottenere da solo le capacità di un assistente moderno.
 
-## Il chatbot sul web (GitHub Pages)
+## GitHub Pages
 
-**https://thelissofficial.github.io/TrentAI** — il sito statico nella root (`index.html`,
-`app.js`, `model.json`, `vocab.json`) serve El Bepi via GitHub Pages:
-
-- il modello addestrato gira **interamente nel browser** (inferenza in JavaScript puro,
-  pesi esportati da `training/export_js.py`);
-- il **Vocabolario Trentino-Italiano del 1904** (è public domain) è in memoria come
-  dizionario: quando gli scrivi, trova le parole trentine (o italiane) e le usa;
-  per le domande sul lessico ("come se dis X?", "cossa vol dir X?") risponde
-  direttamente dal dizionario;
-- sota ogni respuesta gh'è 'l boton "✍ No 'l dis ben: insegnale tu": le correzioni
-  restano nel browser e le puoi scaricare in JSONL da mettere in `training/data/`
-  per ri-addestrare il modello.
+La pagina statica `https://thelissofficial.github.io/TrentAI` è un'esperienza separata dal client web TanStack e dall'API FastAPI. Non confondere il modello browser esportato con il modello Mistral usato dal backend.
