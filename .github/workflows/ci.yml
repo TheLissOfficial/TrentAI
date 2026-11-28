@@ -1,0 +1,39 @@
+name: TrentAI CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workspace dependencies
+        run: uv sync --all-packages --all-groups --frozen
+      - name: Run backend tests
+        run: uv run --all-packages python -m pytest apps/api/tests -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+      - name: Run frontend tests
+        run: bun --cwd apps/web run test
+      - name: Build frontend
+        run: bun --cwd apps/web run build
