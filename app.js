@@ -6,20 +6,118 @@
 let MODEL = null;
 let WEIGHTS = null;
 let STOI = null;
+let VOCAB = null;
+let IDX_T = null;
+let IDX_I = null;
 
 const el = (id) => document.getElementById(id);
 
 async function loadModel() {
-  el("status").textContent = "Carico el model…";
-  const response = await fetch("model.json");
-  if (!response.ok) throw new Error("model.json no 'l se cata");
-  MODEL = await response.json();
+  el("status").textContent = "Carico el model e 'l dizionario…";
+  const [modelResponse, vocabResponse] = await Promise.all([fetch("model.json"), fetch("vocab.json")]);
+  if (!modelResponse.ok) throw new Error("model.json no 'l se cata");
+  MODEL = await modelResponse.json();
   WEIGHTS = MODEL.weights;
   STOI = new Map(MODEL.chars.map((ch, i) => [ch, i]));
-  el("status").textContent = `Model pronto (${Object.keys(WEIGHTS).length} tensori). Addestrà sul corpus del dialeto.`;
+  if (vocabResponse.ok) {
+    VOCAB = await vocabResponse.json();
+    IDX_T = new Map();
+    IDX_I = new Map();
+    for (const entry of VOCAB) {
+      const t = normalize(entry.t);
+      const i = normalize(entry.i);
+      if (!IDX_T.has(t)) IDX_T.set(t, entry);
+      if (!IDX_I.has(i)) IDX_I.set(i, entry);
+    }
+  }
+  el("status").textContent =
+    `Model pronto (${Object.keys(WEIGHTS).length} tensori)` +
+    (VOCAB ? `, dizionario del 1904 nt' la memòria (${VOCAB.length.toLocaleString("it-IT")} parole).` : ".");
   el("input").disabled = false;
   el("send").disabled = false;
   el("input").focus();
+}
+
+function normalize(word) {
+  return word
+    .toLowerCase()
+    .replace(/[ŋň]/g, "n")
+    .replace(/[çć]/g, "c")
+    .replace(/[şŝ]/g, "s")
+    .replace(/[ţť]/g, "t")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]/g, "");
+}
+
+function words(text) {
+  return text.split(/[^a-zA-ZÀ-ɏŋç'’]+/).filter((word) => word.length > 2);
+}
+
+const STOP = new Set(
+  ("che cossa cosa come se si dis dice dir vol dire significa vuol dialeto dialetto " +
+    "trentin trentino trentina italian italiano vocabolario dizionario parola traduci " +
+    "traduc en nel della per par con te me ghe el la i le un na bon bona sai dimmi " +
+    "ciao salve scì no")
+    .split(" ")
+);
+
+function findVocab(text) {
+  if (!VOCAB) return [];
+  const candidates = [];
+  for (const match of text.matchAll(/['\"“”]([^'\"“”]{2,30})['\"“”]/g)) {
+    if (!match[1].includes(" ")) candidates.push(match[1]);
+  }
+  candidates.push(...words(text));
+  const found = [];
+  const seen = new Set();
+  for (const candidate of candidates) {
+    const key = normalize(candidate);
+    if (!key || seen.has(key) || STOP.has(key)) continue;
+    let hit = IDX_I.get(key);
+    let fromItalian = Boolean(hit);
+    if (!hit) hit = IDX_T.get(key);
+    if (hit && !seen.has(normalize(hit.t))) {
+      seen.add(normalize(hit.t));
+      found.push({ hit, fromItalian });
+    }
+    if (found.length >= 3) break;
+  }
+  return found;
+}
+
+function isVocabQuestion(text) {
+  return /come se dis|come si dice|cossa vol dir|che vol dir|che vuol dire|cosa significa|che significa|traduc/i.test(text);
+}
+
+function dictionaryAnswer(found) {
+  const { hit, fromItalian } = found[0];
+  if (fromItalian) return `Se dis '${hit.t}' en dialeto trentin. 'L ghe l'à nt' el dizionario del 1904!`;
+  return `'${hit.t}' en dialeto 'l vol dir '${hit.i}' en italian. L'è scrit lì nt' el vocabolario.`;
+}
+
+function renderPrompt(messages) {
+  const last = messages[messages.length - 1];
+  const current = `Utente: ${last.content}\n`;
+  const tail = "El Bepi:";
+  const budget = MODEL.config.block_size - current.length - tail.length - 1;
+
+  const qas = findVocab(last.content).map(({ hit, fromItalian }) =>
+    fromItalian
+      ? `Utente: Come se dis '${hit.i}' en dialeto trentin?\nEl Bepi: Se dis '${hit.t}'.\n`
+      : `Utente: Che significa la parola trentina ${hit.t}?\nEl Bepi: La vol dir ${hit.i}.\n`
+  );
+
+  let used = qas.join("").length;
+  let history = "";
+  for (let k = messages.length - 2; k >= 0 && used < budget; k--) {
+    const message = messages[k];
+    const piece = `${message.role === "user" ? "Utente" : "El Bepi"}: ${message.content}\n`;
+    if (piece.length > budget - used) break;
+    history = piece + history;
+    used += piece.length;
+  }
+  return history + qas.join("") + current + tail;
 }
 
 function layernorm(x, prefix) {
@@ -162,14 +260,6 @@ function sampleToken(logits, temperature, topK) {
   return top[top.length - 1][1];
 }
 
-function renderConversation(messages) {
-  return (
-    messages
-      .map((m) => `${m.role === "user" ? "Utente" : "El Bepi"}: ${m.content}`)
-      .join("\n\n") + "\n\nEl Bepi:"
-  );
-}
-
 function addMessage(role, content) {
   const div = document.createElement("div");
   div.className = `msg ${role === "user" ? "user" : "bepi"}`;
@@ -259,7 +349,15 @@ async function reply(messages) {
   const thinking = addMessage("bepi", "El Bepi 'l pensa…");
   await new Promise((resolve) => setTimeout(resolve, 30));
 
-  const context = renderConversation(messages)
+  const last = messages[messages.length - 1];
+  const found = findVocab(last.content);
+  if (isVocabQuestion(last.content) && found.length > 0) {
+    thinking.textContent = dictionaryAnswer(found);
+    attachTeach(thinking, last.content, thinking.textContent);
+    return;
+  }
+
+  const context = renderPrompt(messages)
     .split("")
     .map((ch) => STOI.get(ch))
     .filter((id) => id !== undefined);

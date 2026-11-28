@@ -74,7 +74,7 @@ def extract_entries(lines: list[str]) -> list[tuple[str, str]]:
 
 
 def primary_translation(gloss: str) -> str:
-    cut = re.split(r"[;,:(]| V\. | V |\s+donde\s+|\s+p\.\s*e\.\s+|\s+p\.\s*e\.", gloss, maxsplit=1)[0]
+    cut = re.split(r"[;,.:(]| V\. | V |\s+donde\s+", gloss, maxsplit=1)[0]
     translation = re.sub(r"\s+", " ", cut).strip(" .;:,")
     translation = translation.replace("’", "'")
     if translation.startswith(("V.", "vedi")) or "V." in translation[:12]:
@@ -99,6 +99,17 @@ def collect_pairs(entries: list[tuple[str, str]]) -> list[tuple[str, str]]:
         known.add(translation.lower())
         pairs.append((headword, translation))
     return pairs
+
+
+def write_vocab(pairs: list[tuple[str, str]], out: Path) -> None:
+    """La busca trentino ↔ italiano par el browser (vocab.json)."""
+    entries = [
+        {"t": headword, "i": re.sub(r"\s+(?:etc|ecc)\.?$", "", translation).strip()}
+        for headword, translation in pairs
+        if headword.lower() != translation.lower() and translation
+    ]
+    out.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"vocabolario par el browser: {len(entries):,} parole ({out.stat().st_size / 1e6:.1f} MB)")
 
 
 def build_conversations(pairs: list[tuple[str, str]], seed: int) -> list[dict]:
@@ -144,6 +155,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--transcript", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "data" / "vocabolario_1904.jsonl")
+    parser.add_argument("--vocab", type=Path, default=Path(__file__).parent.parent / "vocab.json")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -154,6 +166,7 @@ def main() -> None:
     lines = [line for line in text[start:].splitlines() if not skip_line(line)]
     entries = extract_entries(merge_hyphens(lines))
     pairs = collect_pairs(entries)
+    write_vocab(pairs, args.vocab)
     conversations = build_conversations(pairs, args.seed)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

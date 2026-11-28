@@ -52,3 +52,18 @@ resta possibile in futuro (dataset di coppie italiano→trentino) ma non serve p
 In `training/` c'è la pipeline per addestrare un modello locale sul dialetto, senza alcuna
 chiamata API: un transformer carattere-per-carattere da zero (gira su CPU) e un fine-tuning
 LoRA su modelli open-source. Vedi [training/README.md](training/README.md).
+
+## Il chatbot sul web (GitHub Pages)
+
+**https://thelissofficial.github.io/TrentAI** — il sito statico nella root (`index.html`,
+`app.js`, `model.json`, `vocab.json`) serve El Bepi via GitHub Pages:
+
+- il modello addestrato gira **interamente nel browser** (inferenza in JavaScript puro,
+  pesi esportati da `training/export_js.py`);
+- il **Vocabolario Trentino-Italiano del 1904** (è public domain) è in memoria come
+  dizionario: quando gli scrivi, trova le parole trentine (o italiane) e le usa;
+  per le domande sul lessico ("come se dis X?", "cossa vol dir X?") risponde
+  direttamente dal dizionario;
+- sota ogni respuesta gh'è 'l boton "✍ No 'l dis ben: insegnale tu": le correzioni
+  restano nel browser e le puoi scaricare in JSONL da mettere in `training/data/`
+  per ri-addestrare il modello.
