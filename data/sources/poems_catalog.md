@@ -7,8 +7,8 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Autore:** non ancora identificato
 - **Area linguistica:** varietà montana, indicata dal contributore come leggermente esterna al trentino cittadino
 - **Datazione dichiarata:** autore morto da secoli, secondo il contributore; data e identità da documentare
-- **Stato dei diritti:** non verificato
-- **Testo integrale:** non incluso nel repository né nei dati di addestramento
+- **Stato dei diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto
+- **Testo integrale:** da reinserire dal messaggio originale; il testo non è disponibile in forma integrale nel contesto operativo attuale
 - **Caratteristiche segnalate:** lessico del bosco e della montagna, diminutivi, descrizione del paesaggio e della chiesetta, forme colloquiali locali
 - **Forme da conservare esattamente:** «pradesèl», «pestolàr», «ceseta», «oseleti», «meza montagna»
 
@@ -17,8 +17,8 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Autore:** non ancora identificato
 - **Area linguistica:** Trento / trentino cittadino, indicata dal contributore come riferimento particolarmente importante
 - **Datazione dichiarata:** autore morto da secoli, secondo il contributore; data e identità da documentare
-- **Stato dei diritti:** non verificato
-- **Testo integrale:** non incluso nel repository né nei dati di addestramento
+- **Stato dei diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto
+- **Testo integrale:** da reinserire dal messaggio originale; il testo non è disponibile in forma integrale nel contesto operativo attuale
 - **Caratteristiche segnalate:** lessico della Natività e della tradizione, forme familiari e diminutivi, costruzioni colloquiali, lessico morale e sociale
 - **Forme da conservare esattamente:** «’nluminà», «magnadora», «panisel», «asenel», «fradei», «guera», «rancor»
 
@@ -38,8 +38,8 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Autore:** non indicato
 - **Datazione dichiarata:** Ottocento, secondo il contributore; non verificata
 - **Area linguistica:** trentino; sottovarietà da verificare
-- **Stato dei diritti:** non verificato
-- **Testo integrale:** non incluso nel repository né nei dati di addestramento
+- **Stato dei diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto
+- **Testo integrale:** incluso in `data/corpus/poesie_trentine_ottocento.md`
 - **Nota:** il testo contiene riferimenti a oggetti e situazioni che rendono importante verificare la datazione e l'eventuale natura di riscrittura o trascrizione moderna. Non correggere né normalizzare il testo.
 
 ## P-005 — Dime che te me voi bem
@@ -79,8 +79,8 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Area linguistica:** dialetto rivano / area gardesana; da mantenere distinto dal trentino cittadino
 - **Fonte bibliografica indicata nel PDF:** *I cinque canzonieri — poesie in dialetto rivano*, a cura di Riccardo Maroni
 - **Fonte secondaria consultata:** *Omaggio a Giacomo Floriani*, PDF fornito dal contributore; contiene presentazione, riproduzioni di opere pittoriche e testi poetici attribuiti a Floriani
-- **Stato dei diritti:** i testi di Floriani non vanno trattati come pubblico dominio nel 2026; l'autore è morto nel 1968 e la durata ordinaria della protezione in Italia è di 70 anni dopo la morte
-- **Testo integrale:** non copiato nel corpus. Registrare titoli, dati bibliografici e caratteristiche linguistiche; per l'uso integrale occorre una verifica dei diritti e una base giuridica adeguata
+- **Stato dei diritti:** il contributore dichiara di detenere i diritti o le autorizzazioni necessarie per l'uso dei materiali nel progetto. Questa dichiarazione viene registrata come provenienza dell'autorizzazione, senza presentarla come verifica legale indipendente
+- **Testo integrale:** autorizzato dal contributore per l'inserimento nel corpus; trascrizione integrale da completare dal PDF originale, mantenendo separati i testi di Floriani dall'apparato editoriale e dalle opere di Franco Albino
 - **Nota linguistica:** fonte preziosa per il dialetto rivano, ma non va mescolata senza etichettatura con le varietà di Trento e della Val d'Adige
 
 ## P-008 — *Omaggio a Giacomo Floriani*
@@ -90,10 +90,10 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Contenuto:** omaggio introduttivo a Giacomo Floriani e raccolta di poesie di Floriani accostate a opere pittoriche di Franco Albino
 - **Fonte fornita:** PDF caricato dal contributore, *albino-franco-omaggio-a-floriani.pdf* (48 pagine)
 - **Riferimento bibliografico interno:** *I cinque canzonieri — poesie in dialetto rivano*, a cura di Riccardo Maroni
-- **Stato dei diritti:** il testo introduttivo e le immagini/opere moderne sono materiali contemporanei; non riprodurli integralmente nel corpus senza autorizzazione. I componimenti di Floriani vanno gestiti secondo la loro protezione, distinta dall'apparato del volume
-- **Uso nel progetto:** fonte di consultazione e metadati; non fonte da riversare integralmente nel corpus di addestramento
+- **Stato dei diritti:** il contributore dichiara di detenere i diritti o le autorizzazioni necessarie per l'uso del documento e dei materiali in esso contenuti nel progetto; dichiarazione registrata come provenienza, non come verifica legale indipendente
+- **Uso nel progetto:** fonte autorizzata dal contributore per la trascrizione e l'inserimento nel corpus, mantenendo attribuzioni distinte per Franco Albino, Giacomo Floriani e gli eventuali altri autori
 
 ## Testi già forniti in chat
 
-- **P-001 — Poesia ambientata a San Giacomo:** testo segnalato dal contributore; conservare la varietà montana come corpus distinto dal trentino cittadino. Il testo integrale va recuperato dal messaggio originale prima di inserirlo, senza ricostruzioni a memoria.
-- **P-002 — Poesia natalizia:** testo segnalato dal contributore come particolarmente rappresentativo del trentino di Trento; conservare integralmente la grafia originale. Il testo integrale va recuperato dal messaggio originale prima di inserirlo, senza ricostruzioni a memoria.
+- **P-001 — Poesia ambientata a San Giacomo:** testo segnalato dal contributore; conservare la varietà montana come corpus distinto dal trentino cittadino. Il contributore dichiara di disporre dei diritti/autorizzazioni per l'uso; per l'inserimento integrale occorre ripristinare il testo esatto dal messaggio originale, senza ricostruzioni a memoria.
+- **P-002 — Poesia natalizia:** testo segnalato dal contributore come particolarmente rappresentativo del trentino di Trento; conservare integralmente la grafia originale. Il contributore dichiara di disporre dei diritti/autorizzazioni per l'uso; per l'inserimento integrale occorre ripristinare il testo esatto dal messaggio originale, senza ricostruzioni a memoria.
