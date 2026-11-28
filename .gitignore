@@ -75,3 +75,4 @@ coverage.xml
 # training: checkpoint e pesi no 'n git
 training/checkpoints/
 training/out/
+training/numpy_gpt/*.npz

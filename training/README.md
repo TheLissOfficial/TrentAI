@@ -10,6 +10,7 @@ Tuto ché el core sul to computer: gnun'a chiamata a la Mistral API, gnun cost.
 | `train_scratch.py` | Adèstra 'n transformer caracter-par-caracter dal zèro: sol CPU el cor en pochi menuti |
 | `train_lora.py` | Fine-tuning LoRA de 'n model open-source (Qwen, SmolLM, Llama...) co' Hugging Face |
 | `chat_local.py` | Ciaolà co' el model adèstrà, da terminale |
+| `numpy_gpt/` | Mini GPT in puro NumPy (gnanca PyTorch): backprop fata a man, vedi `numpy_gpt/README.md` |
 
 ## 1. Model dal zèro (la via svelta)
 
