@@ -16,7 +16,7 @@ multi-GPU setup and a large, licensed, quality-controlled corpus.
 - 32,768-token vocabulary; tied input/output embeddings.
 - 4,096-token initial context window.
 
-The configuration targets approximately 3.1B total parameters (implementation-dependent).
+The configuration targets approximately 2.87B total parameters (implementation-dependent).
 Only two of five experts are selected per token. This is an architectural target, not a
 claim that the model already has trained capability.
 
