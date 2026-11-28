@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El Bepi Virtuale — chatbot in dialetto trentino</title>
+    <meta name="description" content="Chatbot che parla dialetto trentino: modello addestrato da zero, che gira nel tuo browser, senza API." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="chat">
+      <header>
+        <h1>El Bepi Virtuale</h1>
+        <p class="subtitle">
+          L'assistente pratico che 'l parla in dialetto trentino. Modello addestrato da zero
+          sul corpus del progetto — gira <strong>nel tuo browser</strong>, senza API e senza costi.
+        </p>
+        <p class="note" id="status">Carico el model…</p>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <form id="composer">
+        <input
+          id="input"
+          type="text"
+          placeholder="Scriv qui…"
+          autocomplete="off"
+          maxlength="300"
+          disabled
+        />
+        <button id="send" type="submit" disabled>Manda</button>
+      </form>
+
+      <footer>
+        <a href="https://github.com/TheLissOfficial/TrentAI">Codice e training su GitHub</a>
+        · modello carattere-per-carattere, ~370k parametri
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
