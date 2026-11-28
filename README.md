@@ -67,3 +67,5 @@ La pagina statica `https://thelissofficial.github.io/TrentAI` è un'esperienza s
 - **CI**: il workflow GitHub Actions esegue test backend, test frontend e build frontend su pull request e push su main.
 
 Prima di attivare i code tools su un'istanza pubblica, aggiungere autenticazione utente, rate limiting, monitoraggio dei consumi e verificare la configurazione Docker. I token di conversazione sono credenziali bearer: usare HTTPS e non condividerli.
+
+CI checks are configured in the default branch and run on pull requests. Check the pull request's Actions checks for the current result before merging.
