@@ -46,3 +46,9 @@ El Bepi non è un modello addestrato da zero: è un'istanza personalizzata di un
 Mistral (`BEPI_MODEL`), resa capace di parlare trentino da persona, istruzioni e glossario.
 È l'approccio standard per un chatbot di dialetto: il fine-tuning su un corpus di dialetto
 resta possibile in futuro (dataset di coppie italiano→trentino) ma non serve per partire.
+
+## Modello addestrabile, senzà API
+
+In `training/` c'è la pipeline per addestrare un modello locale sul dialetto, senza alcuna
+chiamata API: un transformer carattere-per-carattere da zero (gira su CPU) e un fine-tuning
+LoRA su modelli open-source. Vedi [training/README.md](training/README.md).

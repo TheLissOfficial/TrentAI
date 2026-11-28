@@ -1,0 +1,6 @@
+# El training "scratch" (train_scratch.py) el ghe vol sol torch.
+# El fine-tuning LoRA (train_lora.py) el ghe vol tut el resto.
+torch>=2.4
+transformers>=4.51
+peft>=0.15
+accelerate>=1.6

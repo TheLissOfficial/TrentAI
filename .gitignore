@@ -71,3 +71,7 @@ coverage.xml
 .sisyphus/
 .scratch/
 .playwright-cli/
+
+# training: checkpoint e pesi no 'n git
+training/checkpoints/
+training/out/
