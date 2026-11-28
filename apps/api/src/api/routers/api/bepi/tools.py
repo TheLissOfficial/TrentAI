@@ -79,16 +79,33 @@ async def _run(language: Literal["python", "javascript"], source: str) -> CodeRe
         except OSError as error:
             raise HTTPException(status_code=503, detail="Could not start the Docker sandbox.") from error
 
+        async def read_bounded(stream: asyncio.StreamReader) -> bytes:
+            collected = bytearray()
+            while chunk := await stream.read(1024):
+                remaining = _MAX_OUTPUT_CHARS - len(collected)
+                if remaining > 0:
+                    collected.extend(chunk[:remaining])
+                if len(chunk) > remaining:
+                    # Stop a process that tries to flood the API with output.
+                    if process.returncode is None:
+                        process.kill()
+            return bytes(collected)
+
+        stdout_task = asyncio.create_task(read_bounded(process.stdout))
+        stderr_task = asyncio.create_task(read_bounded(process.stderr))
         timed_out = False
         try:
-            stdout, stderr = await asyncio.wait_for(
-                process.communicate(source.encode("utf-8")),
-                timeout=_TIMEOUT_SECONDS,
-            )
+            process.stdin.write(source.encode("utf-8"))
+            await process.stdin.drain()
+            process.stdin.close()
+            await asyncio.wait_for(process.wait(), timeout=_TIMEOUT_SECONDS)
         except TimeoutError:
             timed_out = True
             process.kill()
-            stdout, stderr = await process.communicate()
+            await process.wait()
+        except (BrokenPipeError, ConnectionResetError):
+            await process.wait()
+        stdout, stderr = await asyncio.gather(stdout_task, stderr_task)
 
     return CodeResponse(
         language=language,
