@@ -2,13 +2,13 @@
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 from typing import Any
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from safetensors.torch import load_file, save_file
 
 
 class RMSNorm(nn.Module):
@@ -19,8 +19,7 @@ class RMSNorm(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         variance = x.float().pow(2).mean(-1, keepdim=True)
-        x = x * torch.rsqrt(variance + self.eps).to(dtype=x.dtype)
-        return x * self.weight
+        return (x * torch.rsqrt(variance + self.eps).to(x.dtype)) * self.weight
 
 
 def rotate_half(x: torch.Tensor) -> torch.Tensor:
@@ -29,7 +28,6 @@ def rotate_half(x: torch.Tensor) -> torch.Tensor:
 
 
 def apply_rope(q: torch.Tensor, k: torch.Tensor, theta: float):
-    # q/k: [batch, heads, sequence, head_dim]
     dim = q.shape[-1]
     inv_freq = 1.0 / (theta ** (torch.arange(0, dim, 2, device=q.device).float() / dim))
     positions = torch.arange(q.shape[-2], device=q.device).float()
@@ -43,29 +41,29 @@ def apply_rope(q: torch.Tensor, k: torch.Tensor, theta: float):
 class GroupedQueryAttention(nn.Module):
     def __init__(self, config: dict[str, Any]):
         super().__init__()
-        h = config["hidden_size"]
+        hidden = config["hidden_size"]
         self.n_heads = config["num_attention_heads"]
         self.n_kv_heads = config["num_key_value_heads"]
-        self.head_dim = h // self.n_heads
-        if h % self.n_heads or self.n_heads % self.n_kv_heads:
+        self.head_dim = hidden // self.n_heads
+        if hidden % self.n_heads or self.n_heads % self.n_kv_heads:
             raise ValueError("hidden_size must divide by attention heads and query heads by KV heads")
         self.theta = config["rope_theta"]
-        self.q_proj = nn.Linear(h, self.n_heads * self.head_dim, bias=False)
-        self.k_proj = nn.Linear(h, self.n_kv_heads * self.head_dim, bias=False)
-        self.v_proj = nn.Linear(h, self.n_kv_heads * self.head_dim, bias=False)
-        self.o_proj = nn.Linear(h, h, bias=False)
+        self.q_proj = nn.Linear(hidden, self.n_heads * self.head_dim, bias=False)
+        self.k_proj = nn.Linear(hidden, self.n_kv_heads * self.head_dim, bias=False)
+        self.v_proj = nn.Linear(hidden, self.n_kv_heads * self.head_dim, bias=False)
+        self.o_proj = nn.Linear(hidden, hidden, bias=False)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        b, t, h = x.shape
-        q = self.q_proj(x).view(b, t, self.n_heads, self.head_dim).transpose(1, 2)
-        k = self.k_proj(x).view(b, t, self.n_kv_heads, self.head_dim).transpose(1, 2)
-        v = self.v_proj(x).view(b, t, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        batch, seq, hidden = x.shape
+        q = self.q_proj(x).view(batch, seq, self.n_heads, self.head_dim).transpose(1, 2)
+        k = self.k_proj(x).view(batch, seq, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        v = self.v_proj(x).view(batch, seq, self.n_kv_heads, self.head_dim).transpose(1, 2)
         q, k = apply_rope(q, k, self.theta)
         repeats = self.n_heads // self.n_kv_heads
         k = k.repeat_interleave(repeats, dim=1)
         v = v.repeat_interleave(repeats, dim=1)
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        return self.o_proj(y.transpose(1, 2).contiguous().view(b, t, h))
+        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        return self.o_proj(out.transpose(1, 2).contiguous().view(batch, seq, hidden))
 
 
 class SwiGLU(nn.Module):
@@ -82,24 +80,23 @@ class SwiGLU(nn.Module):
 class SparseMoE(nn.Module):
     def __init__(self, config: dict[str, Any]):
         super().__init__()
-        h = config["hidden_size"]
+        hidden = config["hidden_size"]
         self.num_experts = config["num_experts"]
         self.top_k = config["num_experts_per_tok"]
-        self.router = nn.Linear(h, self.num_experts, bias=False)
+        if not 1 <= self.top_k <= self.num_experts:
+            raise ValueError("num_experts_per_tok must be between 1 and num_experts")
+        self.router = nn.Linear(hidden, self.num_experts, bias=False)
         self.experts = nn.ModuleList([
-            SwiGLU(h, config["intermediate_size"]) for _ in range(self.num_experts)
+            SwiGLU(hidden, config["intermediate_size"]) for _ in range(self.num_experts)
         ])
-        self.aux_loss = torch.tensor(0.0)
 
     def forward(self, x: torch.Tensor):
         shape = x.shape
         flat = x.reshape(-1, shape[-1])
-        logits = self.router(flat).float()
-        probs = logits.softmax(dim=-1)
+        probs = self.router(flat).float().softmax(dim=-1)
         weights, indices = torch.topk(probs, self.top_k, dim=-1)
         weights = weights / weights.sum(dim=-1, keepdim=True).clamp_min(1e-9)
         output = torch.zeros_like(flat)
-        # Dispatch only tokens selected for each expert; this reference path favors clarity.
         for expert_id, expert in enumerate(self.experts):
             token_idx, slot_idx = torch.where(indices == expert_id)
             if token_idx.numel() == 0:
@@ -107,20 +104,19 @@ class SparseMoE(nn.Module):
             expert_out = expert(flat.index_select(0, token_idx))
             weighted = expert_out * weights[token_idx, slot_idx].to(expert_out.dtype).unsqueeze(-1)
             output.index_add_(0, token_idx, weighted)
-        # Switch-style balancing term, retained for the trainer.
         assignment = F.one_hot(indices, self.num_experts).float().mean(dim=(0, 1))
         importance = probs.mean(dim=0)
-        self.aux_loss = self.num_experts * torch.sum(assignment * importance)
-        return output.view(shape), self.aux_loss
+        aux_loss = self.num_experts * torch.sum(assignment * importance)
+        return output.view(shape), aux_loss
 
 
 class DecoderLayer(nn.Module):
     def __init__(self, config: dict[str, Any]):
         super().__init__()
-        h = config["hidden_size"]
-        self.input_norm = RMSNorm(h, config["rms_norm_eps"])
+        hidden = config["hidden_size"]
+        self.input_norm = RMSNorm(hidden, config["rms_norm_eps"])
         self.self_attn = GroupedQueryAttention(config)
-        self.post_attn_norm = RMSNorm(h, config["rms_norm_eps"])
+        self.post_attn_norm = RMSNorm(hidden, config["rms_norm_eps"])
         self.moe = SparseMoE(config)
 
     def forward(self, x: torch.Tensor):
@@ -135,11 +131,11 @@ class TrentAIMoEForCausalLM(nn.Module):
         if isinstance(config, (str, Path)):
             config = json.loads(Path(config).read_text(encoding="utf-8"))
         self.config = config
-        h = config["hidden_size"]
-        self.embed_tokens = nn.Embedding(config["vocab_size"], h)
+        hidden = config["hidden_size"]
+        self.embed_tokens = nn.Embedding(config["vocab_size"], hidden)
         self.layers = nn.ModuleList([DecoderLayer(config) for _ in range(config["num_hidden_layers"])])
-        self.norm = RMSNorm(h, config["rms_norm_eps"])
-        self.lm_head = nn.Linear(h, config["vocab_size"], bias=False)
+        self.norm = RMSNorm(hidden, config["rms_norm_eps"])
+        self.lm_head = nn.Linear(hidden, config["vocab_size"], bias=False)
         if config.get("tie_word_embeddings", True):
             self.lm_head.weight = self.embed_tokens.weight
         self.router_aux_loss_coef = config.get("router_aux_loss_coef", 0.01)
@@ -160,11 +156,11 @@ class TrentAIMoEForCausalLM(nn.Module):
         logits = self.lm_head(self.norm(x))
         loss = None
         if labels is not None:
-            shift_logits = logits[:, :-1, :].contiguous().float()
-            shift_labels = labels[:, 1:].contiguous()
+            if labels.shape != input_ids.shape:
+                raise ValueError("labels must have the same shape as input_ids; pass shifted targets")
             loss = F.cross_entropy(
-                shift_logits.view(-1, shift_logits.size(-1)),
-                shift_labels.view(-1),
+                logits.reshape(-1, logits.size(-1)).float(),
+                labels.reshape(-1),
                 ignore_index=-100,
             )
             if aux_losses:
@@ -175,13 +171,14 @@ class TrentAIMoEForCausalLM(nn.Module):
         output = Path(output_dir)
         output.mkdir(parents=True, exist_ok=True)
         (output / "config.json").write_text(json.dumps(self.config, indent=2) + "\n", encoding="utf-8")
-        from safetensors.torch import save_file\n        state = {key: value.detach().cpu().contiguous() for key, value in self.state_dict().items()}\n        save_file(state, str(output / "model.safetensors"))
+        state = {key: value.detach().cpu().contiguous() for key, value in self.state_dict().items()}
+        save_file(state, str(output / "model.safetensors"))
 
     @classmethod
-    def from_pretrained(cls, model_dir: str | Path, map_location="cpu"):
+    def from_pretrained(cls, model_dir: str | Path, map_location: str = "cpu"):
         model_dir = Path(model_dir)
         config = json.loads((model_dir / "config.json").read_text(encoding="utf-8"))
         model = cls(config)
-        state = torch.load(model_dir / "pytorch_model.bin", map_location=map_location, weights_only=True)
+        state = load_file(str(model_dir / "model.safetensors"), device=map_location)
         model.load_state_dict(state)
         return model
