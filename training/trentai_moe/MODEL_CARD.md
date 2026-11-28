@@ -6,7 +6,7 @@ project developed in the TrentAI repository.
 ## Status
 
 **Architecture and training scaffold only. No pretrained weights are published yet.**
-The configuration targets approximately 3.1 billion total parameters, with five experts
+The configuration targets approximately 2.87 billion total parameters, with five experts
 per MoE layer and top-2 expert routing. Actual parameter counts should be measured from
 the instantiated model before a training run.
 
