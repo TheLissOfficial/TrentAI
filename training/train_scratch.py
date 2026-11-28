@@ -42,13 +42,29 @@ def load_corpus(path: Path, repeat: int = 1) -> str:
     return "\n\n".join(blocks * repeat) + "\n"
 
 
-def load_data_corpus(data_dir: Path, persona_repeat: int) -> str:
-    """Tuti i file *.jsonl nt' 'data/': i corpus de conversazion i pexa pi, parché la persona la resta èlna."""
+def load_data_corpus(
+    data_dir: Path,
+    persona_repeat: int,
+    include_generated_dictionary: bool = False,
+) -> str:
+    """Carica conversazioni curate; el dataset sintetico del dizionario l'è escluso de default."""
     parts = []
-    for path in sorted(data_dir.glob("*.jsonl")):
+    files = sorted(data_dir.glob("*.jsonl"))
+    for path in files:
+        if path.name == "vocabolario_1904.jsonl" and not include_generated_dictionary:
+            print(
+                f"skip: {path.name} (dataset sintetico generà da template; "
+                "no l'è dialogo naturale)"
+            )
+            continue
         repeat = persona_repeat if "bepi" in path.name else 1
         parts.append(load_corpus(path, repeat))
         print(f"data: {path.name} (x{repeat})")
+    if not parts:
+        raise ValueError(
+            f"No conversation datasets found in {data_dir}. "
+            "Add curated JSONL conversations before training."
+        )
     return "\n".join(parts)
 
 
@@ -126,6 +142,11 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=None, help="file singolo; senzà, 'l dòpra tuti i *.jsonl nt' data/")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--persona-repeat", type=int, default=4)
+    parser.add_argument(
+        "--include-generated-dictionary",
+        action="store_true",
+        help="include vocabolario_1904.jsonl (synthetic dictionary templates; not natural dialogue)",
+    )
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -141,7 +162,15 @@ def main() -> None:
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    text = load_corpus(args.data, 1) if args.data else load_data_corpus(args.data_dir, args.persona_repeat)
+    text = (
+        load_corpus(args.data, 1)
+        if args.data
+        else load_data_corpus(
+            args.data_dir,
+            args.persona_repeat,
+            include_generated_dictionary=args.include_generated_dictionary,
+        )
+    )
     chars = sorted(set(text))
     stoi = {ch: i for i, ch in enumerate(chars)}
     data = torch.tensor([stoi[ch] for ch in text], dtype=torch.long)
