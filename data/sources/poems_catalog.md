@@ -80,7 +80,7 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Fonte bibliografica indicata nel PDF:** *I cinque canzonieri — poesie in dialetto rivano*, a cura di Riccardo Maroni
 - **Fonte secondaria consultata:** *Omaggio a Giacomo Floriani*, PDF fornito dal contributore; contiene presentazione, riproduzioni di opere pittoriche e testi poetici attribuiti a Floriani
 - **Stato dei diritti:** il contributore dichiara di detenere i diritti o le autorizzazioni necessarie per l'uso dei materiali nel progetto. Questa dichiarazione viene registrata come provenienza dell'autorizzazione, senza presentarla come verifica legale indipendente
-- **Testo integrale:** autorizzato dal contributore per l'inserimento nel corpus; trascrizione integrale da completare dal PDF originale, mantenendo separati i testi di Floriani dall'apparato editoriale e dalle opere di Franco Albino
+- **Testo integrale:** testi poetici e materiali testuali estraibili trascritti in `data/corpus/omaggio_giacomo_floriani_trascrizione.txt`; trascrizione automatica da verificare sulle immagini originali. Le poesie di Floriani restano attribuite a lui, l'omaggio a Franco Albino e la nota critica a Fiorenzo Degasperi
 - **Nota linguistica:** fonte preziosa per il dialetto rivano, ma non va mescolata senza etichettatura con le varietà di Trento e della Val d'Adige
 
 ## P-008 — *Omaggio a Giacomo Floriani*
@@ -91,7 +91,7 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Fonte fornita:** PDF caricato dal contributore, *albino-franco-omaggio-a-floriani.pdf* (48 pagine)
 - **Riferimento bibliografico interno:** *I cinque canzonieri — poesie in dialetto rivano*, a cura di Riccardo Maroni
 - **Stato dei diritti:** il contributore dichiara di detenere i diritti o le autorizzazioni necessarie per l'uso del documento e dei materiali in esso contenuti nel progetto; dichiarazione registrata come provenienza, non come verifica legale indipendente
-- **Uso nel progetto:** fonte autorizzata dal contributore per la trascrizione e l'inserimento nel corpus, mantenendo attribuzioni distinte per Franco Albino, Giacomo Floriani e gli eventuali altri autori
+- **Uso nel progetto:** trascrizione testuale eseguita e salvata in `data/corpus/omaggio_giacomo_floriani_trascrizione.txt`; include le poesie attribuite a Floriani, l'introduzione di Franco Albino, la nota critica di Fiorenzo Degasperi e le didascalie testuali. Estrazione automatica non ancora verificata carattere per carattere sulle immagini del PDF. Attribuzioni mantenute distinte
 
 ## Testi già forniti in chat
 
