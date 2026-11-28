@@ -1,7 +1,8 @@
-"""El chat de El Bepi: una domanda in dialetto, 'na risposta in dialetto."""
+"""El chat de El Bepi: na domanda, na risposta in dialeto trentin."""
 
 from typing import Literal
 
+from api.bepi.dictionary import dictionary_context
 from api.bepi.persona import build_system_prompt
 from env.bepi import env as bepi_env
 from fastapi import APIRouter, HTTPException
@@ -33,8 +34,14 @@ class ChatResponse(BaseModel):
 
 
 def _sdk_messages(request: ChatRequest) -> list[SystemMessage | UserMessage | AssistantMessage]:
+    last_user_message = next(
+        (message.content for message in reversed(request.messages) if message.role == "user"),
+        "",
+    )
+    system_prompt = build_system_prompt(request.name)
+    system_prompt += dictionary_context(last_user_message)
     messages: list[SystemMessage | UserMessage | AssistantMessage] = [
-        SystemMessage(content=build_system_prompt(request.name))
+        SystemMessage(content=system_prompt)
     ]
     for message in request.messages:
         if message.role == "user":
@@ -60,11 +67,7 @@ def _reply_text(response: object) -> str | None:
     summary="Answer as El Bepi, the practical assistant speaking Trentino dialect",
 )
 async def chat(request: ChatRequest) -> ChatResponse:
-    """Answer the last user message in Trentino dialect, with the history for context.
-
-    The conversation is stateless: the caller sends the whole history every time, oldest
-    first, and the caller's Mistral credential pays for the call.
-    """
+    """Respond in Trentino dialect using conversation history and relevant dictionary entries."""
     client = caller_mistral_client()
     try:
         response = client.chat.complete(
