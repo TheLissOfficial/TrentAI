@@ -86,8 +86,10 @@ function isVocabQuestion(text) {
 
 function dictionaryAnswer(found) {
   const { hit, fromItalian } = found[0];
-  if (fromItalian) return `Se dis '${hit.t}' en dialeto trentin. 'L ghe l'à nt' el dizionario del 1904!`;
-  return `'${hit.t}' en dialeto 'l vol dir '${hit.i}' en italian. L'è scrit lì nt' el vocabolario.`;
+  if (fromItalian) {
+    return `Nel vocabolario trentin del 1904, "${hit.i}" l'è reso con "${hit.t}". L'è na forma storica: no posso garantir che la sia ancora doprada uguale en dute le valade.`;
+  }
+  return `Nel vocabolario del 1904, "${hit.t}" corisponde a "${hit.i}". L'è na voce storica; el significato el va capì anca dal contesto.`;
 }
 
 function renderPrompt(messages) {
