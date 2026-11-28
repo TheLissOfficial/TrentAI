@@ -111,17 +111,13 @@ describe("the root screens", () => {
     expect(screen.getByText("Rien ne se trouve à cette adresse.")).toBeTruthy();
   });
 
-  test("the plain starter page renders the source's eyebrow and hint, its paths left to right", async () => {
+  test("the plain chat page renders the greeting and the composer", async () => {
     renderRoot(home(), french(), { locale: "fr" });
 
-    const file = await screen.findByText("apps/web/src/routes/index.tsx");
+    await screen.findByText(/El Bepi/u);
 
-    expect(screen.getByText("Pour commencer")).toBeTruthy();
-    expect(file.tagName).toBe("CODE");
-    expect(file.getAttribute("dir")).toBe("ltr");
-    expect(file.parentElement?.textContent).toBe(
-      "Modifiez apps/web/src/routes/index.tsx ou ajoutez une route dans apps/web/src/routes/."
-    );
+    expect(screen.getByPlaceholderText("Scriv qui…")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Manda" })).toBeTruthy();
   });
 
   test("with no locale on the root route, they ask for English and never resolve one", async () => {
