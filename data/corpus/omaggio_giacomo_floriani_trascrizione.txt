@@ -1,0 +1,15 @@
+TRASCRIZIONE TESTUALE — “GIACOMO FLORIANI / OMAGGIO”
+Fonte: albino-franco-omaggio-a-floriani.pdf, fornito dal contributore.
+Pagine presenti nel PDF: 2–48 (la pagina 1 è vuota/non contiene testo estraibile).
+Metodo: estrazione del livello testuale incorporato nel PDF con pdftotext -layout.
+Avvertenza: questa è una trascrizione automatica del testo digitale del PDF, non una verifica diplomatica carattere per carattere sulle immagini delle pagine. Sono mantenuti, per quanto restituiti dal livello testuale, grafie, accenti, apostrofi, punteggiatura e a capo. Eventuali caratteri anomali o lacune dell'estrazione non sono stati corretti con congetture. Le immagini delle opere non sono riprodotte; sono inclusi i testi e le didascalie testuali estraibili.
+
+DIRITTI E PROVENIENZA
+Il contributore dichiara di detenere i diritti o le autorizzazioni necessari per l'uso dei materiali nel progetto TrentAI. La dichiarazione è registrata come provenienza e non costituisce verifica legale indipendente.
+Il documento contiene un omaggio introduttivo firmato da Franco Albino, poesie attribuite a Giacomo Floriani, didascalie delle opere e note biografiche/critiche di altri autori. Le attribuzioni sono da mantenere separate.
+
+================================================================
+TRASCRIZIONE ESTRATTA DAL PDF
+================================================================
+
+Trascrizione integrale in fase di inserimento: il testo estratto verrà aggiunto nel commit successivo.
