@@ -18,3 +18,20 @@ python training/numpy_gpt/mini_llm.py generate --model training/numpy_gpt/modell
 - `sample_corpus_it.txt` è solo una prova (3 KB): il modello ci fa overfitting. Per risultati
   sensati servono almeno centinaia di KB di testo.
 - I file `*.npz` (pesi) non vanno su git.
+
+## Addestrarlo sul dialetto trentino
+
+`train` legge anche i `.jsonl` di conversazioni (trasformati in blocchi `Utente: ... / Bepi: ...`)
+e salva solo il checkpoint con la validation migliore. `ask` fa una domanda al modello:
+
+```bash
+python training/numpy_gpt/mini_llm.py train --data training/data/bepi_dialect.jsonl \
+    --layers 3 --dim 96 --heads 4 --block 128 --steps 800 --out training/numpy_gpt/bepi.npz
+python training/numpy_gpt/mini_llm.py ask "Come rinnovo la carta d'identità a Trento?" \
+    --model training/numpy_gpt/bepi.npz
+```
+
+Limiti onesti: con ~27 mila caratteri (108 conversazioni) un modello a caratteri da zero
+impara il *suono* del dialetto e qualche frase memorizzata, ma non risponde in modo affidabile
+e inventa i fatti. Per un bot utile servono molti più dati oppure il fine-tuning LoRA di un
+modello pre-addestrato (`../train_lora.py`).

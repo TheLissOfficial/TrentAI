@@ -216,11 +216,15 @@ class GPT:
         return gn
 
     # --------------------------------------------------------------- sampling
-    def generate(self, ids, n, temp=0.8, top_k=None, seed=None):
+    def generate(self, ids, n, temp=0.8, top_k=None, seed=None, stop=None):
+        """Genera n token; se `stop` (lista di id) compare in coda, si ferma."""
         rng = np.random.default_rng(seed)
         ids = list(ids)
         bs = self.cfg["block_size"]
+        n0 = len(ids)
         for _ in range(n):
+            if stop and len(ids) - n0 >= len(stop) and ids[-len(stop):] == stop:
+                break
             ctx = np.array(ids[-bs:])[None, :]
             logits = self.forward(ctx)[0, -1].astype(np.float64) / max(temp, 1e-6)
             if top_k:
@@ -288,8 +292,25 @@ def get_batch(data, B, T, rng):
     return x, y
 
 
+def load_text(path):
+    """Testo semplice, oppure .jsonl di conversazioni ({"messages": [...]}) trasformate in
+    blocchi 'Utente: ...\\nBepi: ...\\n\\n' (formato di training/data/bepi_dialect.jsonl)."""
+    raw = open(path, encoding="utf-8").read()
+    if not path.endswith(".jsonl"):
+        return raw
+    names = {"user": "Utente", "assistant": "Bepi"}
+    blocks = []
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        msgs = json.loads(line)["messages"]
+        blocks.append("".join(f"{names[m['role']]}: {m['content'].strip()}\n"
+                              for m in msgs if m["role"] in names) + "\n")
+    return "".join(blocks)
+
+
 def cmd_train(a):
-    text = open(a.data, encoding="utf-8").read()
+    text = load_text(a.data)
     if a.resume:
         model, chars = GPT.load(a.resume)
         print(f"ripreso da {a.resume}")
@@ -311,6 +332,7 @@ def cmd_train(a):
     rng = np.random.default_rng(a.seed + 1)
     warm = min(100, a.steps // 10)
     t0 = time.time()
+    best = float("inf")
     for it in range(1, a.steps + 1):
         lr = a.lr * it / warm if it <= warm else \
             a.lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * (it - warm) / max(1, a.steps - warm))))
@@ -318,10 +340,14 @@ def cmd_train(a):
         _, loss = model.forward(x, y)
         model.step(model.backward(), lr)
         if it % a.eval_every == 0 or it == a.steps:
-            vl = np.mean([model.forward(*get_batch(val, a.batch, T, rng))[1] for _ in range(5)])
-            print(f"step {it:5d} | train {loss:.3f} | val {vl:.3f} | {time.time() - t0:5.0f}s", flush=True)
-            model.save(a.out, chars)
-    print(f"salvato: {a.out}")
+            vl = np.mean([model.forward(*get_batch(val, a.batch, T, rng))[1] for _ in range(20)])
+            tag = ""
+            if vl < best:  # salva solo il checkpoint migliore sulla validation (anti-overfitting)
+                best = vl
+                model.save(a.out, chars)
+                tag = " *"
+            print(f"step {it:5d} | train {loss:.3f} | val {vl:.3f} | {time.time() - t0:5.0f}s{tag}", flush=True)
+    print(f"migliore val {best:.3f} -> salvato: {a.out}")
 
 
 def cmd_generate(a):
@@ -330,6 +356,16 @@ def cmd_generate(a):
     ids = [stoi[ch] for ch in a.prompt if ch in stoi] or [0]
     out = model.generate(ids, a.n, a.temp, a.top_k, a.seed)
     print("".join(chars[i] for i in out))
+
+
+def cmd_ask(a):
+    """Fa una domanda a un modello addestrato su conversazioni (formato Utente/Bepi)."""
+    model, chars = GPT.load(a.model)
+    stoi = {ch: i for i, ch in enumerate(chars)}
+    enc = lambda s: [stoi[ch] for ch in s if ch in stoi]
+    prompt = enc(f"Utente: {a.question.strip()}\nBepi:")
+    out = model.generate(prompt, a.n, a.temp, a.top_k, a.seed, stop=enc("\n\n"))
+    print("".join(chars[i] for i in out[len(prompt):]).strip())
 
 
 def main():
@@ -360,6 +396,15 @@ def main():
     g.add_argument("--top-k", type=int, default=None)
     g.add_argument("--seed", type=int, default=None)
     g.set_defaults(fn=cmd_generate)
+
+    q = sub.add_parser("ask")
+    q.add_argument("question")
+    q.add_argument("--model", default="modello.npz")
+    q.add_argument("--n", type=int, default=300)
+    q.add_argument("--temp", type=float, default=0.6)
+    q.add_argument("--top-k", type=int, default=None)
+    q.add_argument("--seed", type=int, default=None)
+    q.set_defaults(fn=cmd_ask)
 
     a = ap.parse_args()
     sys.exit(a.fn(a) or 0)
