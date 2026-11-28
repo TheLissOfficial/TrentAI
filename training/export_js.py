@@ -1,6 +1,6 @@
 """Esporta el checkpoint de train_scratch.py en JSON par el browser (GitHub Pages).
 
-    python training/export_js.py --checkpoint training/checkpoints/scratch --out docs/model.json
+    python training/export_js.py --checkpoint training/checkpoints/scratch --out model.json
 """
 
 import argparse
@@ -45,6 +45,6 @@ def export(checkpoint_dir: Path, out: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", type=Path, default=Path(__file__).parent / "checkpoints" / "scratch")
-    parser.add_argument("--out", type=Path, default=Path(__file__).parent.parent / "docs" / "model.json")
+    parser.add_argument("--out", type=Path, default=Path(__file__).parent.parent / "model.json")
     args = parser.parse_args()
     export(args.checkpoint, args.out)
