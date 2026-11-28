@@ -8,9 +8,9 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Area linguistica:** varietà montana, indicata dal contributore come leggermente esterna al trentino cittadino
 - **Datazione dichiarata:** autore morto da secoli, secondo il contributore; data e identità da documentare
 - **Stato dei diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto
-- **Testo integrale:** da reinserire dal messaggio originale; il testo non è disponibile in forma integrale nel contesto operativo attuale
+- **Testo integrale:** incluso in `data/corpus/poesie_trentine_ottocento.md` (P-001); testo fornito integralmente dal contributore in chat
 - **Caratteristiche segnalate:** lessico del bosco e della montagna, diminutivi, descrizione del paesaggio e della chiesetta, forme colloquiali locali
-- **Forme da conservare esattamente:** «pradesèl», «pestolàr», «ceseta», «oseleti», «meza montagna»
+- **Forme da conservare esattamente:** «Zercàr», «pestolàr», «pradesèl», «ceseta», «selvàdeghi», «oseleti»
 
 ## P-002 — Poesia natalizia
 
@@ -18,7 +18,7 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Area linguistica:** Trento / trentino cittadino, indicata dal contributore come riferimento particolarmente importante
 - **Datazione dichiarata:** autore morto da secoli, secondo il contributore; data e identità da documentare
 - **Stato dei diritti:** il contributore dichiara di disporre dei diritti/autorizzazioni necessari per l'uso nel progetto
-- **Testo integrale:** da reinserire dal messaggio originale; il testo non è disponibile in forma integrale nel contesto operativo attuale
+- **Testo integrale:** incluso in `data/corpus/poesie_trentine_ottocento.md` (P-002); testo fornito integralmente dal contributore in chat
 - **Caratteristiche segnalate:** lessico della Natività e della tradizione, forme familiari e diminutivi, costruzioni colloquiali, lessico morale e sociale
 - **Forme da conservare esattamente:** «’nluminà», «magnadora», «panisel», «asenel», «fradei», «guera», «rancor»
 
@@ -48,8 +48,8 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Autore:** non indicato
 - **Datazione dichiarata:** Ottocento, secondo il contributore; non verificata
 - **Area linguistica:** trentino; sottovarietà da verificare
-- **Stato dei diritti:** non verificato
-- **Testo integrale:** non incluso nel repository né nei dati di addestramento
+- **Stato dei diritti:** il contributore riferisce di aver verificato il pubblico dominio
+- **Testo integrale:** incluso nel repository come corpus sorgente; non equivale a modello addestrato
 - **Nota:** mantenere grafia, apostrofi, accenti, punteggiatura e a capo originali
 
 ## P-006 — Dame en toch del to Paradis
@@ -58,8 +58,8 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 - **Autore:** non indicato
 - **Datazione dichiarata:** Ottocento, secondo il contributore; non verificata
 - **Area linguistica:** trentino; sottovarietà da verificare
-- **Stato dei diritti:** non verificato
-- **Testo integrale:** non incluso nel repository né nei dati di addestramento
+- **Stato dei diritti:** il contributore riferisce di aver verificato il pubblico dominio
+- **Testo integrale:** incluso nel repository come corpus sorgente; non equivale a modello addestrato
 - **Nota:** mantenere grafia, apostrofi, accenti, punteggiatura e a capo originali
 
 ## Regole di trattamento
@@ -95,5 +95,5 @@ Questo catalogo registra testi poetici usati come riferimenti linguistici. I tes
 
 ## Testi già forniti in chat
 
-- **P-001 — Poesia ambientata a San Giacomo:** testo segnalato dal contributore; conservare la varietà montana come corpus distinto dal trentino cittadino. Il contributore dichiara di disporre dei diritti/autorizzazioni per l'uso; per l'inserimento integrale occorre ripristinare il testo esatto dal messaggio originale, senza ricostruzioni a memoria.
-- **P-002 — Poesia natalizia:** testo segnalato dal contributore come particolarmente rappresentativo del trentino di Trento; conservare integralmente la grafia originale. Il contributore dichiara di disporre dei diritti/autorizzazioni per l'uso; per l'inserimento integrale occorre ripristinare il testo esatto dal messaggio originale, senza ricostruzioni a memoria.
+- **P-001 — San Giàcom:** testo integrale ora incluso nel corpus, mantenendo la varietà montana distinta.
+- **P-002 — Poesia natalizia (Nadal):** testo integrale ora incluso nel corpus, mantenendo il riferimento al trentino di Trento.
