@@ -175,7 +175,7 @@ class TrentAIMoEForCausalLM(nn.Module):
         output = Path(output_dir)
         output.mkdir(parents=True, exist_ok=True)
         (output / "config.json").write_text(json.dumps(self.config, indent=2) + "\n", encoding="utf-8")
-        torch.save(self.state_dict(), output / "pytorch_model.bin")
+        from safetensors.torch import save_file\n        state = {key: value.detach().cpu().contiguous() for key, value in self.state_dict().items()}\n        save_file(state, str(output / "model.safetensors"))
 
     @classmethod
     def from_pretrained(cls, model_dir: str | Path, map_location="cpu"):
