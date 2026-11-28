@@ -13,6 +13,8 @@ interface ChatMessage {
 }
 
 const STORAGE_KEY = "bepi-nom";
+const CONVERSATION_KEY = "bepi-conversation";
+type ConversationAccess = { id: string; access_token: string };
 const GREETING: ChatMessage = {
   role: "assistant",
   content: "Bona! I só El Bepi. Dimme cossa te serve: te dago na man con la vita de tuti i dì, i servizi o el Trentin.",
@@ -51,15 +53,50 @@ const Chat = ({ appName }: { appName: string }) => {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [conversation, setConversation] = useState<ConversationAccess | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setName(loadName()); }, []);
+  const createConversation = async (): Promise<ConversationAccess> => {
+    const response = await fetch(env.VITE_API_URL + "/api/bepi/conversations", { method: "POST" });
+    if (!response.ok) throw new Error("No son riussì a crear na conversazion.");
+    const created = (await response.json()) as ConversationAccess;
+    setConversation(created);
+    try { localStorage.setItem(CONVERSATION_KEY, JSON.stringify(created)); } catch { /* session only */ }
+    return created;
+  };
+
+  useEffect(() => {
+    setName(loadName());
+    const initialize = async () => {
+      try {
+        const saved = localStorage.getItem(CONVERSATION_KEY);
+        if (saved) {
+          const access = JSON.parse(saved) as ConversationAccess;
+          const response = await fetch(env.VITE_API_URL + "/api/bepi/conversations/" + access.id, {
+            headers: { "X-Conversation-Token": access.access_token },
+          });
+          if (response.ok) {
+            const data = (await response.json()) as { messages?: ChatMessage[] };
+            setConversation(access);
+            if (data.messages?.length) setMessages([GREETING, ...data.messages]);
+            return;
+          }
+        }
+        await createConversation();
+      } catch {
+        setError("La memoria persistente no l'è disponibile: la chat la resta temporanea.");
+      }
+    };
+    void initialize();
+  }, []);
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy]);
 
-  const startNewChat = () => {
+  const startNewChat = async () => {
     setMessages([GREETING]);
     setInput("");
     setError(null);
+    try { await createConversation(); }
+    catch { setError("No son riussì a crear na nova conversazion."); }
   };
 
   const send = async (text: string) => {
@@ -71,11 +108,14 @@ const Chat = ({ appName }: { appName: string }) => {
     setBusy(true);
     setError(null);
     try {
+      const activeConversation = conversation ?? await createConversation();
       const response = await fetch(`${env.VITE_API_URL}/api/bepi/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim() || undefined,
+          conversation_id: activeConversation.id,
+          conversation_token: activeConversation.access_token,
           messages: history.filter((message) => message !== GREETING)
             .map(({ role, content: messageContent }) => ({ role, content: messageContent })),
         }),

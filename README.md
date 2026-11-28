@@ -56,3 +56,16 @@ La pipeline in `training/` comprende un piccolo Transformer carattere-per-caratt
 ## GitHub Pages
 
 La pagina statica `https://thelissofficial.github.io/TrentAI` è un'esperienza separata dal client web TanStack e dall'API FastAPI. Non confondere il modello browser esportato con il modello Mistral usato dal backend.
+
+
+## Nuove funzioni in sviluppo
+
+- **Function calling**: il modello Mistral può scegliere autonomamente se richiamare Python o JavaScript. L'esecuzione resta limitata a due funzioni consentite, con container effimeri e limiti di risorse. Disabilitata per impostazione predefinita.
+- **RAG semantico**: il retriever usa embeddings Mistral (mistral-embed), similarità coseno e cache SQLite; se il servizio embeddings non risponde, usa il retriever lessicale come ripiego.
+- **Memoria conversazionale**: cronologia salvata in SQLite. Ogni conversazione riceve un identificativo e un token bearer casuale; il client conserva il token localmente. Non c'è ancora autenticazione con account o sincronizzazione tra dispositivi.
+- **Storage di produzione**: configurare volumi persistenti e scrivibili con BEPI_VECTOR_DB_PATH e BEPI_CONVERSATIONS_DB_PATH. I percorsi predefiniti possono essere effimeri nei deploy.
+- **CI**: il workflow GitHub Actions esegue test backend, test frontend e build frontend su pull request e push su main.
+
+Prima di attivare i code tools su un'istanza pubblica, aggiungere autenticazione utente, rate limiting, monitoraggio dei consumi e verificare la configurazione Docker. I token di conversazione sono credenziali bearer: usare HTTPS e non condividerli.
+
+CI checks are configured in the default branch and run on pull requests. Check the pull request's Actions checks for the current result before merging.
