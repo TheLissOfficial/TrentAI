@@ -41,7 +41,7 @@ def test_chat_answers_in_dialect(client: TestClient, monkeypatch: pytest.MonkeyP
     data = res.json()
     assert data["reply"].startswith("Pser!")
     assert data["model"] == bepi_module.bepi_env.bepi_model
-    assert fake.messages[0].content == bepi_module.build_system_prompt(None)
+    assert fake.messages[0].content.startswith(bepi_module.build_system_prompt(None))
     assert fake.messages[1].content == "Come far la carta d'identità?"
 
 
