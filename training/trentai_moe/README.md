@@ -91,3 +91,8 @@ A trained release should contain at least:
 - `README.md` with license, provenance, training details and limitations
 
 Do not create placeholder weight files. Export real tensors only after training.
+
+
+## Pubblicazione su Hugging Face
+
+Per i limiti del piano gratuito, lo stato del backend e la procedura di pubblicazione degli artefatti, consulta [`deploy/huggingface/README.md`](../../deploy/huggingface/README.md). Non pubblicare checkpoint segnaposto: al momento non esistono pesi pre-addestrati.
