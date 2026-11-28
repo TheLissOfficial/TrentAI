@@ -8,6 +8,7 @@ from typing import Literal
 from api.bepi.dictionary import dictionary_context
 from api.bepi.persona import build_system_prompt
 from api.bepi.retrieval import knowledge_context
+from api.bepi.semantic_retrieval import semantic_knowledge_context
 from api.routers.api.bepi.tools import _run
 from env.bepi import env as bepi_env
 from fastapi import APIRouter, HTTPException
@@ -66,15 +67,14 @@ _TOOL_DEFINITIONS = [
 ]
 
 
-def _sdk_messages(request: ChatRequest) -> list:
+def _sdk_messages(request: ChatRequest, client: object | None = None) -> list:
     last_user_message = next(
         (message.content for message in reversed(request.messages) if message.role == "user"),
         "",
     )
     system_prompt = build_system_prompt(request.name)
     system_prompt += dictionary_context(last_user_message)
-    system_prompt += knowledge_context(last_user_message)
-    messages: list = [SystemMessage(content=system_prompt)]
+    if client is not None:\n        try:\n            system_prompt += semantic_knowledge_context(last_user_message, client)\n        except Exception:\n            system_prompt += knowledge_context(last_user_message)\n    else:\n        system_prompt += knowledge_context(last_user_message)\n    messages: list = [SystemMessage(content=system_prompt)]
     for message in request.messages:
         if message.role == "user":
             messages.append(UserMessage(content=message.content))
@@ -167,7 +167,7 @@ async def _complete_with_tools(client: object, messages: list) -> tuple[str | No
 async def chat(request: ChatRequest) -> ChatResponse:
     client = caller_mistral_client()
     try:
-        reply, tools_used = await _complete_with_tools(client, _sdk_messages(request))
+        reply, tools_used = await _complete_with_tools(client, _sdk_messages(request, client))
     except Exception as error:
         raise HTTPException(status_code=502, detail=f"The Mistral API refused the call: {error}") from error
 
