@@ -1,0 +1,702 @@
+TRASCRIZIONE TESTUALE — “GIACOMO FLORIANI / OMAGGIO”
+Fonte: albino-franco-omaggio-a-floriani.pdf, fornito dal contributore.
+Pagine presenti nel PDF: 2–48; la pagina 1 non contiene testo estraibile.
+Metodo: estrazione del livello testuale incorporato nel PDF con pdftotext -layout.
+Avvertenza: trascrizione automatica del testo digitale, non ancora verificata carattere per carattere sulle immagini delle pagine. Le grafie e i caratteri restituiti dall'estrazione sono mantenuti; non sono state colmate lacune con congetture. Le immagini delle opere non sono riprodotte, ma sono riportate le didascalie testuali estraibili.
+Diritti: il contributore dichiara di detenere i diritti o le autorizzazioni necessari per l'uso dei materiali nel progetto. Dichiarazione registrata come provenienza, non come verifica legale indipendente.
+Attribuzioni: distinguere sempre Giacomo Floriani (poesie), Franco Albino (omaggio e dichiarazione finale), Fiorenzo Degasperi (testo critico), Aroldo Pignattari (scultura/ritratto).
+
+================================================================
+PAGINA 2
+================================================================
+“La pittura è una poesia
+che si vede e non si sente,
+e la poesia è una pittura
+che si sente e non si vede.”
+
+Leonardo da Vinci
+
+GIACOMO FLORIANI
+
+Le opere di riferimento sono nel libro
+
+I CINQUE CANZONIERI
+poesie in dialetto rivano
+
+a cura di Riccardo Maroni
+
+================================================================
+PAGINA 3
+================================================================
+A Giacomo Floriani
+
+Lo stupore di fronte al creato genera ogniqualvolta si tenta di descriverlo un vortice di mille emozioni: il sole nascente, la luna, l’acqua del Garda, le sue montagne, i fiori, il fuoco di rosso vestito, e il vento che bussa alla sua baita. Per Giacomo Floriani la natura è stata la sua più grande musa ispiratrice come in tutti i pittori e i poeti di ogni epoca. Sin dalla mia infanzia leggevo le sue poesie dialettali, e ancora adesso mi fanno compagnia. I suoi versi in vernacolo rivano mi hanno sempre fatto navigare con la fantasia nel colore e il segno, soprattutto, con l’anima e così, alla mia maniera, ho colorato i suoi versi. Le opere di riferimento sono nel bellissimo libro I CINQUE CANZONIERI. Giacomo Floriani amava tantissimo i colori, quei colori che troviamo ovunque leggendo i suoi versi. A noi ha lasciato ricordi e momenti di vita di inestimabile valore, diventati ormai solamente ricordi e sogni che non torneranno mai più, ma con la speranza che le nuove generazioni custodiscano a apprezzino il tesoro lasciato da Giacomo Floriani. Un ringraziamento e una menzione particolare va all’Associazione Giacomo Floriani di Arco che ha saputo sostenere e valorizzare un grande poeta e personaggio.
+
+Franco Albino, 12/10/2024
+
+In copertina:
+Come è nat el Garda
+acrilico su tela, cm 50x50, 2008
+Collezione CASARTISTI
+
+================================================================
+PAGINA 4
+================================================================
+Aroldo Pignattari
+Ritratto del poeta dialettale rivano Giacomo Floriani, bronzo, 1986.
+
+================================================================
+PAGINA 5
+================================================================
+Le poesie dipinte
+
+================================================================
+PAGINA 6
+================================================================
+En teatro sul (logiom)
+
+(( Dai: Fuori, fuori! La vogliamo nuda! ))
+(( El la maniera de zigar, pissoti? ))
+(( Ma forse crédela che sénte en muda? ))
+(( Ravanei )) – (( Baba…smorza candeloti ))
+
+La doccia
+acrilico su tela, cm 80x90, 1975
+
+================================================================
+PAGINA 7
+================================================================
+La pòlsa
+
+Eco la ⸨ pòlsa )), endove a ogni óra
+i malghesi e i cavreri
+i se ferma ʼn moment e i se ristòra.
+Chí se triga i pastori, quando l’alba
+la ʼmporpora le baite e le pasture,
+e dai boschi vestidi de brilanti,
+se spande vers le zime i primi canti.
+
+Guardo lontano
+acrilico su tela, cm 70x80, 1978
+
+================================================================
+PAGINA 8
+================================================================
+El lac de Garda
+
+Oh Garda sempre piém de bei colori,
+teneri come quei deʼ n bóm pastèl,
+tè pare a volte, ʼn mez ai tó splendori,
+ʼna gran gema cascada zó dal cél.
+
+El lac de Garda
+acrilico su cartoncino, cm 30x30, 2014
+
+================================================================
+PAGINA 9
+================================================================
+El carneval d’ancói
+
+ʼNa volta ʼl carneval dei nossi noni
+l’era ʼna vera festa d’alegria,
+piena de mascherade e de vilioni
+e de zene cargae de lovaria;
+
+Il carnevale
+olio su cartoncino, cm 60x80, 198
+
+================================================================
+PAGINA 10
+================================================================
+La primavera
+
+Gira, ʼn de l’aria ʼn bonodór de fiori,
+che vègn da le cesure e dai giadini;
+lontam dal lac, basà da céi turchini
+se alza vecie canzóm de pescadori.
+
+Fiori di Cembra
+acrilico su cartoncino, cm 50x40, 1988
+
+================================================================
+PAGINA 11
+================================================================
+La mé baita
+
+Tè suplico Signor: ⸨ Fame ʼ na grazia
+prima che móra.
+Regàleme ʼna baita a la pastora,
+ensogni dei mé ʼnsogni,
+desideri de tuta la me vita.
+
+Interno esterno
+acrilico su tela, cm 50x60, 1998
+
+================================================================
+PAGINA 12
+================================================================
+El “Pipo”
+
+L’ò conossú stó bel gatom, sui cópi.
+en de ʼna not tepida come ʼl late;
+lu che l’era branzando de dó gate,
+e mi che néva a spizegar la luna.
+Prima né sem vardadi come orchi,
+ma dopo erem amizi come porchi.
+
+Il gatto,
+acrilico su sasso, 1998
+
+================================================================
+PAGINA 13
+================================================================
+La volp la perde ʼl pél
+
+Finí ʼl comizi tuti i volta via;
+ma la gaza, che pòc la crede al pato,
+la ride a véder nar en compagnia
+de la vólp, ʼna galina del curato.
+E che galina! Grassa, bela e soda,
+senza calze e scolada a la gran moda.
+
+Gelosia, fam o vizi? Fato stà,
+che la gaza ʼn pòc dopo la conteva
+che la vólp, arivada su ʼn de ʼn prà,
+la galina ʼn de ʼn lampo la sbraneva.
+Da lí è nat en proverbi dei pu usai:
+⸨ La vólp la perde ʼl pél, ma ʼl vizi mai.))
+
+Il pollo vanitoso
+acrilico su cartoncino, cm 30x40, 2001
+
+================================================================
+PAGINA 14
+================================================================
+La Pasqua de mé nona
+
+Ma ʼnveze! La só casa ades l’è vóda
+e manca ʼl lanternim su la scaleta,
+perché l’è ʼn Paradis che la m’aspeta.
+Pora nona, che bém tè me voleve;
+e l’è per quel che ti, a qualunque costo,
+tè me prepare ʼn cél chissa che Posto
+
+Silenzio
+acrilico su vetro, cm 39x63, 2007
+
+================================================================
+PAGINA 15
+================================================================
+Come è nat el Garda
+
+En de ʼna ciara nòt de primavera,
+piena de stéle e ariete maliziose,
+sgoleva zó dal cél en vèrs la tera
+dei ànzoi e de le fate misteriose.
+
+E dentro ʼn de ʼna val senza ristoro,
+endó nessum podéva somenar,
+i scaveva con grossi pichi d’oro
+ʼna busa quasi granda come ʼl mar;
+
+================================================================
+PAGINA 16
+================================================================
+e i la ʼmpieniva d’aqua celestina
+che cambiava color ogni momént,
+dal bel verdom al ros de porporina,
+dal canarin al blu sporcà d’arzent.
+
+Pò con zèrti penèi zà preparadi,
+i ghe deva do mam de vért ai prài,
+ai monti dai senteri rovinadi,
+ai boschi ʼndromenzadi e
+‘mpolverài.
+
+E a st’aqua tuta quanta ʼncoloria,
+sto sciap de anzoi e fate misteriose,
+i ghe meteva ʼntorno n’alegria
+de giardini cargài de bele rose,
+
+d’olivi, de magnolie e limoneri,
+e ʼn riva o somenai sui montesèi,
+fra ʼna festa de vigne e mandoleri,
+paesòti vardadi da castèi.
+
+Dopo d’aver stizzà bèm bèm le stéle
+e dat a cél na bòna mam de blu,
+i moleva su l’aqua ʼn braz de vele,
+e tut en de ʼn moment no i gh’era pu.
+
+Ma ʼn Paradis, a l’alba, tuta n’ coro
+de canzom e de mùsica gaiarda,
+vegniva scrit de ros sul libro d’oro,
+che la not era nat el lac de Garda.
+
+Come è nat el Garda, 2° versione.
+acrilico su cartoncino cm 57,7x50,4, 2019
+
+================================================================
+PAGINA 17
+================================================================
+La Madonina
+
+En riva al lac, sui cròzzi de Speróm,
+fat con dó sassi e ʼn poca de calzina,
+gh’è ʼn capitèl, con dentro ʼn dinocióm,
+che prega sempre ʼl cél, ʼna Madonina.
+
+La Madonina
+acrilico su tela, cm 80x70, 2008
+
+================================================================
+PAGINA 18
+================================================================
+El mé testament
+
+Quando mé tocherà molar zó i brazzi,
+mi nó pódo donarte dei tesori,
+mi nó pódo lassarte dei paalzzi,
+perché mé noni i era dei pastori.
+Però té lasso, da pòr eremita,
+le belezze pu care de la vita.
+
+da EROS E THANATOS
+acrilico su tela, cm 100x100, 2009
+
+================================================================
+PAGINA 19
+================================================================
+Na bela siora
+
+⸨ Ma càlmete stampiom e vegn al sodo,
+se nò mé toca darte ʼn góz de brodo.
+En conclusiom se pól saver chi l’era?
+⸨ Ma sicuro: la siora Primavera! ))
+
+Landscape 2
+acrilico su cartoncino, cm 15x15, 2010
+
+================================================================
+PAGINA 20
+================================================================
+La passióm dei monti
+
+Quando che ʼl sol l’endora ʼn dei tramonti,
+con colori che’l par ʼna fantasia,
+le zime sempre bele dei mé monti,
+mé vègn endòs ʼna gran malinconia,
+sénto come lontam n’eco de còri,
+en cantar pègro de pastori.
+
+Il giorno
+acrilico su cartoncino, cm 15x15, 2011
+
+================================================================
+PAGINA 21
+================================================================
+La neve
+
+Che fiocada a l’improvisa!
+En ʼna nòt, stó témp da mati,
+el gh’à fat la só camisa
+(chissà mai con che contrati).
+
+La neve
+acrilico su alveolare, cm 50x50, 2011
+
+================================================================
+PAGINA 22
+================================================================
+En zimiteri de montagna
+
+Mé piaseria polsar en santa paze
+en de stó zimiteri de montagna,
+con dentro poche cros e tanti nivi,
+con dentro pochi lussi e tanti fiori.
+
+THE SOUND OF SILENCE
+acrilico su alveolare 50x50, 2012
+
+================================================================
+PAGINA 23
+================================================================
+Núgole
+
+Núgole vagabonde e sbrindolade,
+che coré per el cél a grópi a grópi,
+da ‘na banda o da l’altra senza scòpi,
+a l’òrba, come pégore sbandade;
+
+A Riccardo Maroni
+
+Nuvole
+acrilico su carta cm 21x15, 2013
+
+================================================================
+PAGINA 24
+================================================================
+Mé som ensognà
+
+Ale volte se fà dei ʼnsogni mati,
+che dopo se ride…de averli fati.
+
+Sogno
+acrilico su carta 21x15, 2014
+
+================================================================
+PAGINA 25
+================================================================
+Storie del Garda
+
+L’inverno, ʼn de le bele serenade,
+quando che ʼl cél el par cossí vizim,
+e le stéle le luse pu ʼmpizzade
+come i ghʼavesse rinovà ʼl stupim;
+
+o ʼn le nòt da la luna ʼnnarzentada,
+piena e senza ʼna mìgola de vél,
+mi mé pias qualche volta dar nʼociada
+fór da sto malegnazo finestrèl.
+
+Lo sguardo
+acrilico su cartoncino, 15x15 - 2014
+
+================================================================
+PAGINA 26
+================================================================
+L’inverno
+
+I perde i monti tuti i só colori,
+se scoloris el vért de la campagna,
+i mete ʼnsema e i para zó i pastori
+i capi de bestiam da la montagna.
+
+Winter time
+acrilico su cartoncino, 17,8x11,6, 2015
+
+================================================================
+PAGINA 27
+================================================================
+La levada del sol
+
+e vedo via lontam le grand alture
+che, come desmissiade a stó bel còro,
+le se ‘mpienis de tinte e sfumadure,
+al sól che leva ’n mez a muci d’oro,
+
+IL SOLE
+acrilico su cartoncino, diam. 33, 2016
+
+================================================================
+PAGINA 28
+================================================================
+Zime de Pichèa
+
+Che vói donarghe senza complimenti,
+‘na carozza de nùgole de lana,
+con dó cavai che cora pu del vénti,
+
+e che la vaga ʼn viazo de fortuna,
+fra i misteri del cél, che ʼl cór i sana,
+fra i paesi stupendi de la luna.
+
+Notturno
+acrilico su cartoncino, D. 33, 2017
+
+================================================================
+PAGINA 29
+================================================================
+La ca’, l’èra e l’òrt
+
+Bianca, de forma press ‘a pòc quadrata,
+la gh’à n’esposiziom de pontesèi,
+endó fra le panocie gh’è la gata
+che la varda a sugarse i panisei
+
+La cà. l’èra e l’órt
+acrilico su cartoncino cm 42,5x32,5, 2018
+
+================================================================
+PAGINA 30
+================================================================
+Tramonti
+
+Da ‘na finesta piena de girani,
+che i manda ‘n bonodor de primavera,
+mi mé godo star lí ʼn pezot la sera,
+a vardar ’l color dei prai lontani,
+
+Vento di pace
+acrilico su cartoncino cm 50x60,4, 2019
+
+================================================================
+PAGINA 31
+================================================================
+I sentéri
+
+Oh sentéri sperdúi per la montagna,
+che coré vèrs le baite dei pastori,
+o zughé sóra i prài quertài de fiori
+de le fresche e ciare val,
+
+Sentieri di pace
+acrilico su cartoncino cm 50x60,4, 2019
+
+================================================================
+PAGINA 32
+================================================================
+L’Aqua, el Fòc, e l’Onor
+
+⸨ L’è vera che mi vago sempre ʼn prèssa
+- el dis l vecio Fóc tut slinze e fiame -
+ma mé trové ʼn del còr de ʼna soprèssa,
+sul fogolar che bègo có le rame,
+
+Rosso dominante
+acrilico su cartoncino, cm 100 x 70, 2019
+
+================================================================
+PAGINA 33
+================================================================
+I mé rami
+
+Ricamadi de fiorami
+o bei lissi senza frègi,
+mi ‘n cosina gh’o dei rami
+neti e lustri come spègi
+
+Rampicante
+acrilico su truciolare, cm 90x21,5, 2020
+
+================================================================
+PAGINA 34
+================================================================
+L’ora
+
+Òra fresca e marzolina,
+che té scórle i limonèri,
+che a l’onda celestina
+té ghe spètene i penséri,
+
+L’ora
+acrilico su cartoncino, cm 20x20, 2020
+
+================================================================
+PAGINA 35
+================================================================
+En temporal
+
+Brontola i tóni
+fra le montagne;
+e canta i gai
+per le campagne
+
+Il temporale
+acrilico su cartoncino, cm 20x20, 2020
+
+================================================================
+PAGINA 36
+================================================================
+Imitaziom
+
+Versione in dialetto rivano di due poesie di Giacomo Leopardi.
+
+Lontam da la tó rama
+dai oci de tó mama,
+endó vèt, pora foia
+sperduda ‘n la tompesta?
+
+Foglie d’oro
+acrilico su cartoncino, D. 33, 2021
+
+================================================================
+PAGINA 37
+================================================================
+A la luna
+
+O cara luna, spatolaa d’arzenti,
+mé la ricordo sempre quela sera
+che, con l’anima piéna de tormenti,
+mi era chí scontént a contemplarte.
+E come ades, té ere alegra e chieta,
+ennondando de paze la pineta.
+
+Canto alla luna
+acrilico su cartoncino, cm 20x20, 2021
+
+================================================================
+PAGINA 38
+================================================================
+‘Na rondola
+
+Canterém alora ʼnsema
+lu coi versi e mi coi canti,
+le beleze de sta gema,
+de stó lac strià d’incanti,
+
+de sti monti e de ste greste,
+de stó cél vestí de blu,
+che al mondo come queste
+mi gnancór nó n’ò vedù.
+
+Bón dí, bón dí, ci…ci…ci…
+el daverza che som mi.
+
+Il volo
+acrilico su cartoncino, cm 20x20, 2021
+
+================================================================
+PAGINA 39
+================================================================
+Mé pias
+
+Mé pias le albe rosa dei mé monti,
+el ciacolar de not de le fontane,
+el lusor de le stéle ʼn cél lontane,
+le núgole ‘ndorae ‘n dei bei tramonti.
+
+L’uccellino
+acrilico su cartoncino, cm 20x20, 2021
+
+================================================================
+PAGINA 40
+================================================================
+Santa Luzia
+
+Zó dal cél pienént de stéle,
+per ‘na strada longa e streta
+vègn, cargada de zestèle,
+Santa Lúzia benedeta.
+
+En le case senza lum,
+nó se sénte pu nissum.
+
+Notte blu
+acrilico su cartoncino, cm 20x20, 2021
+
+================================================================
+PAGINA 41
+================================================================
+Nadal
+
+E dopo per ‘na scala e ʼna rebalza,
+eco la càmera dei primi ʼnsogni,
+dal bonodor de strami e de codogni,
+dai muri ʼmbandierai de veci santi,
+con ’na litera ʼn mez, da spósi, ʼntrega,
+che a nar su, mé ocoreva la carega.
+
+Natale
+acrilico su cartoncino, cm 25x25, 2021
+
+================================================================
+PAGINA 42
+================================================================
+Nina nana
+
+A Luisa Maroni
+
+De fór la primavera
+la rusca fra le seze,
+la porta de strafugo
+el ros a le sirese
+la ʼmpizza ʼn fil de luna
+entorno a la tó cuna.
+
+Notte serena
+acrilico su cartoncino, D. 30, 2022
+
+================================================================
+PAGINA 43
+================================================================
+Casotine
+
+Oh care viletine ʼn mez ai fiori,
+che dormí chiete su la sponda
+de ʼn laghét senza barche e pescadori,
+o che ridendo ve spegié ʼn de l’onda
+verdesina del bel mar, che ʼl se cuna
+spegazzà dai riflessi de la luna.
+
+Paesaggio
+acrilico su cartoncino, cm 25x12,5, 2022
+
+================================================================
+PAGINA 44
+================================================================
+I vènti
+
+Oh vénti scorlandoni,
+che vegni remengando dai deserti,
+dai finestroni del cél sempre averti,
+dale boche rabiose dei valoni;
+
+che, come zingheni che canta guera,
+scavalché ogni confim che gh’à la tèra,
+spelando alberi, sbregando pini,
+enrabiando le gole dei camini;
+
+Vento
+acrilico su cartoncino, cm 25x25, 2022
+
+================================================================
+PAGINA 45
+================================================================
+Èco el sol
+
+E fra canti de zime
+e canzom bonorive
+e limpide sortive,
+fra riciami de merli,
+de solfegi e de acordi
+de montani e de tordi,
+de finchi e rosignol,
+èco ʼl sól…èco ʼl sól.
+
+Raggi di sole
+acrilico su cartoncino, cm 18,3x18, 2023
+
+================================================================
+PAGINA 46
+================================================================
+El dì che nasse
+
+E ʼn de sta calma sconfinada e bela,
+fra ʼl bonodór dei bóschi e la frescura,
+a l’ùltim ciar de qualche persa stéla,
+
+fra núgole d’arzent rigade a fasse
+de oro che le ‘mpizza la pianura,
+mi vedo e benedisso ’l dí che nasse.
+
+Verso il cielo
+acrilico su cartoncino, cm 18,3x18, 2023
+
+================================================================
+PAGINA 47
+================================================================
+Quando mé tocherà molar zó i brazzi,
+mi nó pódo donarte dei tesori,
+mi nó pódo lassarte dei palazzi,
+perché mé noni i era dei pastori.
+Però tè lasso, da pòr eremita,
+le belezze pu care de la vita.
+
+Giacomo Floriani
+
+Nasce a Riva del Garda il 20 gennaio 1889
+Si spegne a Riva del Garda il 28 aprile 1968
+
+================================================================
+PAGINA 48
+================================================================
+Franco Albino nasce a Riva del Garda il 04.10.1947. Risiede ad Arco. Autodidatta. Ha partecipato a numerose manifestazioni artistiche nazionali ed internazionali. Per molti anni ha collaborato con il maestro ed amico, lo scultore Aroldo Pignattari nella gestione del gruppo “Amici dell’Arte” di Riva del Garda, del quale è stato il Presidente dal 2001 al 2008. Di lui hanno scritto: Aroldo Pignattari, Renato Ischia, Franco Monti, F. Valentini, Angelo Siciliano, Pier Luigi Menapace, Mario Dall’Aglio. Mario Cossali, Ezio Maglia, Licinio Boarini, Graziano Riccadonna, Luciano Baroni, Franco A. Lancetti, Fiorenzo Degasperi, Alessandro Franceschini, Aldo Nardi, Pietro Marsilli, Maurizio Scudiero, Elena Fia Fozzer, Paolo Tomio, Roberta Bonazza, Franco Sumberaz, Vittorio Colombo, Luciano Dassatti, Maria Luisa Crosina e Gian Ruggero Manzoni.
+
+Affascinano sempre gli artisti che operano al limitar dell’orizzonte. Quegli artisti che sanno scandagliare i luoghi dell’indefinito, a metà strada tra figurazione e astrazione, dimostrando come i percorsi attraverso le realtà sono sempre molteplici. Uno di questi è Franco Albino. La soglia, per lui, è il luogo delegato agli incontri impossibili e particolari e su questa soglia opera l’artista. Da una parte ci sono le certezze di un segno-gesto riconoscibile, dall’altra la decantazione del colore in forme geometriche rimaste orfane di contorno. Il punto d’incontro, l’opera, vede sfilacciarsi entrambe le posizioni. Lo vediamo nella cronistoria delle sue opere, a partire dai lavori figurativi via via sfumati nelle forme ma non nel segno, fino ad arrivare all’attualità. Una attualità sperimentale soprattutto nella ricerca del supporto che sappia rendere al meglio le qualità dell’opera, talvolta confondendosi con essa, altre volte proiettando come su di uno schermo le delicate pennellate.
+
+Fiorenzo Degasperi
+
+“Nei miei lavori è presente l’assente, (l’uomo), ed è visibile l’invisibile, (i sentimenti). Alla natura rubo tutti i colori e li dipingo sulla tela della mia vita dimenticando così il grigio della paura e dell’ansia di questo assurdo tempo”.
+
+Franco Albino
